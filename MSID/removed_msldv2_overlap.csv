@@ -1,0 +1,389 @@
+msid_class,msid_file,msldv2_class,msldv2_file,method,md5_identical,dhash_distance,pixel_corr,sift_inliers,verdict,label_conflict
+Chickenpox,chickenpox107.png,Chickenpox,CHP_44_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,8,0.738,203,confirmed,False
+Chickenpox,chickenpox48.png,Chickenpox,CHP_42_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,10,0.8113,134,confirmed,False
+Chickenpox,chickenpox103.png,Chickenpox,CHP_41_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,2,0.9578,118,confirmed,False
+Chickenpox,chickenpox96.png,HFMD,HFMD_20_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,25,0.5476,117,confirmed,True
+Chickenpox,chickenpox106.png,Chickenpox,CHP_43_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,12,0.7285,97,confirmed,False
+Chickenpox,chickenpox101.png,Chickenpox,CHP_40_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.5217,64,confirmed,False
+Chickenpox,chickenpox57.png,Measles,MSL_19_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,16,0.6305,50,confirmed,True
+Chickenpox,chickenpox68.png,Chickenpox,CHP_21_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,15,0.6173,20,confirmed,False
+Chickenpox,chickenpox63.png,Measles,MSL_19_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,16,0.5033,16,probable,True
+Chickenpox,chickenpox102.png,Chickenpox,CHP_18_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.5965,15,confirmed,False
+Chickenpox,chickenpox34.png,Chickenpox,CHP_09_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.4451,11,confirmed,False
+Cowpox,CWP_31_01.jpg,Cowpox,CWP_31_01.jpg,exact (MD5),True,0,1.0,601,confirmed,False
+Cowpox,CWP_34_01.jpg,Cowpox,CWP_34_01.jpg,exact (MD5),True,0,1.0,601,confirmed,False
+Cowpox,CWP_01_02.jpg,Cowpox,CWP_01_02.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_02_01.jpg,Cowpox,CWP_02_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_05_01.jpg,Cowpox,CWP_05_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_05_02.jpg,Cowpox,CWP_05_02.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_07_01.jpg,Cowpox,CWP_07_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_09_01.jpg,Cowpox,CWP_09_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_10_01.jpg,Cowpox,CWP_10_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_11_01.jpg,Cowpox,CWP_11_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_14_01.jpg,Cowpox,CWP_14_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_20_01.jpg,Cowpox,CWP_20_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_22_02.jpg,Cowpox,CWP_22_02.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_24_01.jpg,Cowpox,CWP_24_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_25_01.jpg,Cowpox,CWP_25_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_30_01.jpg,Cowpox,CWP_30_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_33_01.jpg,Cowpox,CWP_33_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_33_02.jpg,Cowpox,CWP_33_02.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_33_03.jpg,Cowpox,CWP_33_03.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_33_04.jpg,Cowpox,CWP_33_04.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_33_05.jpg,Cowpox,CWP_33_05.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_33_06.jpg,Cowpox,CWP_33_06.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_33_07.jpg,Cowpox,CWP_33_07.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_36_01.jpg,Cowpox,CWP_36_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_37_03.jpg,Cowpox,CWP_37_03.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_37_04.jpg,Cowpox,CWP_37_04.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_37_05.jpg,Cowpox,CWP_37_05.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_37_06.jpg,Cowpox,CWP_37_06.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+Cowpox,CWP_15_01.jpg,Cowpox,CWP_15_01.jpg,exact (MD5),True,0,1.0,585,confirmed,False
+Cowpox,CWP_12_01.jpg,Cowpox,CWP_12_01.jpg,exact (MD5),True,0,1.0,573,confirmed,False
+Cowpox,CWP_28_01.jpg,Cowpox,CWP_28_01.jpg,exact (MD5),True,0,1.0,570,confirmed,False
+Cowpox,CWP_37_02.jpg,Cowpox,CWP_37_02.jpg,exact (MD5),True,0,1.0,564,confirmed,False
+Cowpox,CWP_27_01.jpg,Cowpox,CWP_27_01.jpg,exact (MD5),True,0,1.0,563,confirmed,False
+Cowpox,CWP_35_01.jpg,Cowpox,CWP_35_01.jpg,exact (MD5),True,0,1.0,551,confirmed,False
+Cowpox,CWP_06_01.jpg,Cowpox,CWP_06_01.jpg,exact (MD5),True,0,1.0,529,confirmed,False
+Cowpox,CWP_22_01.jpg,Cowpox,CWP_22_01.jpg,exact (MD5),True,0,1.0,510,confirmed,False
+Cowpox,CWP_37_08.jpg,Cowpox,CWP_37_08.jpg,exact (MD5),True,0,1.0,502,confirmed,False
+Cowpox,CWP_04_01.jpg,Cowpox,CWP_04_01.jpg,exact (MD5),True,0,1.0,497,confirmed,False
+Cowpox,CWP_26_01.jpg,Cowpox,CWP_26_01.jpg,exact (MD5),True,0,1.0,496,confirmed,False
+Cowpox,CWP_37_09.jpg,Cowpox,CWP_37_09.jpg,exact (MD5),True,0,1.0,466,confirmed,False
+Cowpox,CWP_32_01.jpg,Cowpox,CWP_32_01.jpg,exact (MD5),True,0,1.0,453,confirmed,False
+Cowpox,CWP_08_01.jpg,Cowpox,CWP_08_01.jpg,exact (MD5),True,0,1.0,440,confirmed,False
+Cowpox,CWP_28_02.jpg,Cowpox,CWP_28_02.jpg,exact (MD5),True,0,1.0,402,confirmed,False
+Cowpox,CWP_21_01.jpg,Cowpox,CWP_21_01.jpg,exact (MD5),True,0,1.0,334,confirmed,False
+Cowpox,CWP_37_07.jpg,Cowpox,CWP_37_07.jpg,exact (MD5),True,0,1.0,257,confirmed,False
+Cowpox,CWP_01_01.jpg,Cowpox,CWP_01_01.jpg,exact (MD5),True,0,1.0,256,confirmed,False
+Cowpox,CWP_41_03.jpg,Cowpox,CWP_41_03.jpg,exact (MD5),True,0,1.0,249,confirmed,False
+Cowpox,CWP_37_01.jpg,Cowpox,CWP_37_01.jpg,exact (MD5),True,0,1.0,241,confirmed,False
+Cowpox,CWP_03_01.jpg,Cowpox,CWP_03_01.jpg,exact (MD5),True,0,1.0,211,confirmed,False
+Cowpox,CWP_13_01.jpg,Cowpox,CWP_13_01.jpg,exact (MD5),True,0,1.0,209,confirmed,False
+Cowpox,CWP_38_01.jpg,Cowpox,CWP_38_01.jpg,exact (MD5),True,0,1.0,172,confirmed,False
+Cowpox,CWP_41_02.jpg,Cowpox,CWP_41_02.jpg,exact (MD5),True,0,1.0,168,confirmed,False
+Cowpox,CWP_40_01.jpg,Cowpox,CWP_40_01.jpg,exact (MD5),True,0,1.0,158,confirmed,False
+Cowpox,CWP_40_02.jpg,Cowpox,CWP_40_02.jpg,exact (MD5),True,0,1.0,146,confirmed,False
+Cowpox,CWP_29_01.jpg,Cowpox,CWP_29_01.jpg,exact (MD5),True,0,1.0,133,confirmed,False
+Cowpox,CWP_40_04.jpg,Cowpox,CWP_40_04.jpg,exact (MD5),True,0,1.0,128,confirmed,False
+Cowpox,CWP_16_01.jpg,Cowpox,CWP_16_01.jpg,exact (MD5),True,0,1.0,104,confirmed,False
+Cowpox,CWP_39_01.jpg,Cowpox,CWP_39_01.jpg,exact (MD5),True,0,1.0,103,confirmed,False
+Cowpox,CWP_40_03.jpg,Cowpox,CWP_40_03.jpg,exact (MD5),True,0,1.0,98,confirmed,False
+Cowpox,CWP_19_01.jpg,Cowpox,CWP_19_01.jpg,exact (MD5),True,0,1.0,66,confirmed,False
+Cowpox,CWP_23_01.jpg,Cowpox,CWP_23_01.jpg,exact (MD5),True,0,1.0,53,confirmed,False
+Cowpox,CWP_38_02.jpg,Cowpox,CWP_38_02.jpg,exact (MD5),True,0,1.0,52,confirmed,False
+Cowpox,CWP_29_02.jpg,Cowpox,CWP_29_02.jpg,exact (MD5),True,0,1.0,42,confirmed,False
+Cowpox,CWP_17_01.jpg,Cowpox,CWP_17_01.jpg,exact (MD5),True,0,1.0,39,confirmed,False
+Cowpox,CWP_18_01.jpg,Cowpox,CWP_18_01.jpg,exact (MD5),True,0,1.0,18,confirmed,False
+Cowpox,CWP_41_01.jpg,Cowpox,CWP_41_01.jpg,exact (MD5),True,0,1.0,10,confirmed,False
+HFMD,HFMD_33_01.jpg,HFMD,HFMD_33_01.jpg,exact (MD5),True,0,1.0,602,confirmed,False
+HFMD,HFMD_72_01.jpg,HFMD,HFMD_72_01.jpg,exact (MD5),True,0,1.0,602,confirmed,False
+HFMD,HFMD_01_01.jpg,HFMD,HFMD_01_01.jpg,exact (MD5),True,0,1.0,601,confirmed,False
+HFMD,HFMD_05_02.jpg,HFMD,HFMD_05_02.jpg,exact (MD5),True,0,1.0,601,confirmed,False
+HFMD,HFMD_54_01.jpg,HFMD,HFMD_54_01.jpg,exact (MD5),True,0,1.0,601,confirmed,False
+HFMD,HFMD_57_05.jpg,HFMD,HFMD_57_05.jpg,exact (MD5),True,0,1.0,601,confirmed,False
+HFMD,HFMD_71_01.jpg,HFMD,HFMD_71_01.jpg,exact (MD5),True,0,1.0,601,confirmed,False
+HFMD,HFMD_05_01.jpg,HFMD,HFMD_05_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_108_01.jpg,HFMD,HFMD_108_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_113_01.jpg,HFMD,HFMD_113_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_119_01.jpg,HFMD,HFMD_119_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_131_01.jpg,HFMD,HFMD_131_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_135_01.jpg,HFMD,HFMD_135_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_138_01.jpg,HFMD,HFMD_138_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_13_01.jpg,HFMD,HFMD_13_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_141_01.jpg,HFMD,HFMD_141_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_15_01.jpg,HFMD,HFMD_15_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_20_02.jpg,HFMD,HFMD_20_02.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_21_01.jpg,HFMD,HFMD_21_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_24_01.jpg,HFMD,HFMD_24_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_27_01.jpg,HFMD,HFMD_27_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_28_01.jpg,HFMD,HFMD_28_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_30_01.jpg,HFMD,HFMD_30_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_36_01.jpg,HFMD,HFMD_36_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_43_01.jpg,HFMD,HFMD_43_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_47_01.jpg,HFMD,HFMD_47_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_60_01.jpg,HFMD,HFMD_60_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_60_02.jpg,HFMD,HFMD_60_02.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_66_01.jpg,HFMD,HFMD_66_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_68_01.jpg,HFMD,HFMD_68_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_76_01.jpg,HFMD,HFMD_76_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_77_01.jpg,HFMD,HFMD_77_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_84_01.jpg,HFMD,HFMD_84_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_84_02.jpg,HFMD,HFMD_84_02.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_86_01.jpg,HFMD,HFMD_86_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_91_01.jpg,HFMD,HFMD_91_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_95_01.jpg,HFMD,HFMD_95_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_98_01.jpg,HFMD,HFMD_98_01.jpg,exact (MD5),True,0,1.0,600,confirmed,False
+HFMD,HFMD_96_01.jpg,HFMD,HFMD_96_01.jpg,exact (MD5),True,0,1.0,593,confirmed,False
+HFMD,HFMD_04_01.jpg,HFMD,HFMD_04_01.jpg,exact (MD5),True,0,1.0,585,confirmed,False
+HFMD,HFMD_100_01.jpg,HFMD,HFMD_100_01.jpg,exact (MD5),True,0,1.0,584,confirmed,False
+HFMD,HFMD_20_01.jpg,HFMD,HFMD_20_01.jpg,exact (MD5),True,0,1.0,583,confirmed,False
+HFMD,HFMD_88_01.jpg,HFMD,HFMD_88_01.jpg,exact (MD5),True,0,1.0,564,confirmed,False
+HFMD,HFMD_03_01.jpg,HFMD,HFMD_03_01.jpg,exact (MD5),True,0,1.0,555,confirmed,False
+HFMD,HFMD_44_01.jpg,HFMD,HFMD_44_01.jpg,exact (MD5),True,0,1.0,555,confirmed,False
+HFMD,HFMD_143_01.jpg,HFMD,HFMD_143_01.jpg,exact (MD5),True,0,1.0,554,confirmed,False
+HFMD,HFMD_93_01.jpg,HFMD,HFMD_93_01.jpg,exact (MD5),True,0,1.0,545,confirmed,False
+HFMD,HFMD_134_01.jpg,HFMD,HFMD_134_01.jpg,exact (MD5),True,0,1.0,539,confirmed,False
+HFMD,HFMD_34_01.jpg,HFMD,HFMD_34_01.jpg,exact (MD5),True,0,1.0,538,confirmed,False
+HFMD,HFMD_111_01.jpg,HFMD,HFMD_111_01.jpg,exact (MD5),True,0,1.0,535,confirmed,False
+HFMD,HFMD_102_01.jpg,HFMD,HFMD_102_01.jpg,exact (MD5),True,0,1.0,533,confirmed,False
+HFMD,HFMD_137_01.jpg,HFMD,HFMD_137_01.jpg,exact (MD5),True,0,1.0,524,confirmed,False
+HFMD,HFMD_85_01.jpg,HFMD,HFMD_85_01.jpg,exact (MD5),True,0,1.0,517,confirmed,False
+HFMD,HFMD_142_01.jpg,HFMD,HFMD_142_01.jpg,exact (MD5),True,0,1.0,515,confirmed,False
+HFMD,HFMD_66_02.jpg,HFMD,HFMD_66_02.jpg,exact (MD5),True,0,1.0,512,confirmed,False
+HFMD,HFMD_56_01.jpg,HFMD,HFMD_56_01.jpg,exact (MD5),True,0,1.0,509,confirmed,False
+HFMD,HFMD_19_01.jpg,HFMD,HFMD_19_01.jpg,exact (MD5),True,0,1.0,475,confirmed,False
+HFMD,HFMD_14_01.jpg,HFMD,HFMD_14_01.jpg,exact (MD5),True,0,1.0,473,confirmed,False
+HFMD,HFMD_52_01.jpg,HFMD,HFMD_52_01.jpg,exact (MD5),True,0,1.0,473,confirmed,False
+HFMD,HFMD_124_01.jpg,HFMD,HFMD_124_01.jpg,exact (MD5),True,0,1.0,457,confirmed,False
+HFMD,HFMD_57_03.jpg,HFMD,HFMD_57_03.jpg,exact (MD5),True,0,1.0,440,confirmed,False
+HFMD,HFMD_06_01.jpg,HFMD,HFMD_06_01.jpg,exact (MD5),True,0,1.0,435,confirmed,False
+HFMD,HFMD_99_01.jpg,HFMD,HFMD_99_01.jpg,exact (MD5),True,0,1.0,432,confirmed,False
+HFMD,HFMD_78_01.jpg,HFMD,HFMD_78_01.jpg,exact (MD5),True,0,1.0,411,confirmed,False
+HFMD,HFMD_07_01.jpg,HFMD,HFMD_07_01.jpg,exact (MD5),True,0,1.0,408,confirmed,False
+HFMD,HFMD_132_01.jpg,HFMD,HFMD_132_01.jpg,exact (MD5),True,0,1.0,401,confirmed,False
+HFMD,HFMD_79_01.jpg,HFMD,HFMD_79_01.jpg,exact (MD5),True,0,1.0,392,confirmed,False
+HFMD,HFMD_81_01.jpg,HFMD,HFMD_81_01.jpg,exact (MD5),True,0,1.0,389,confirmed,False
+HFMD,HFMD_35_01.jpg,HFMD,HFMD_35_01.jpg,exact (MD5),True,0,1.0,381,confirmed,False
+HFMD,HFMD_140_01.jpg,HFMD,HFMD_140_01.jpg,exact (MD5),True,0,1.0,376,confirmed,False
+HFMD,HFMD_67_01.jpg,HFMD,HFMD_67_01.jpg,exact (MD5),True,0,1.0,375,confirmed,False
+HFMD,HFMD_69_03.jpg,HFMD,HFMD_69_03.jpg,exact (MD5),True,0,1.0,367,confirmed,False
+HFMD,HFMD_103_01.jpg,HFMD,HFMD_103_01.jpg,exact (MD5),True,0,1.0,365,confirmed,False
+HFMD,HFMD_29_01.jpg,HFMD,HFMD_29_01.jpg,exact (MD5),True,0,1.0,364,confirmed,False
+HFMD,HFMD_125_01.jpg,HFMD,HFMD_125_01.jpg,exact (MD5),True,0,1.0,360,confirmed,False
+HFMD,HFMD_02_01.jpg,HFMD,HFMD_02_01.jpg,exact (MD5),True,0,1.0,358,confirmed,False
+HFMD,HFMD_65_01.jpg,HFMD,HFMD_65_01.jpg,exact (MD5),True,0,1.0,356,confirmed,False
+HFMD,HFMD_133_01.jpg,HFMD,HFMD_133_01.jpg,exact (MD5),True,0,1.0,355,confirmed,False
+HFMD,HFMD_39_01.jpg,HFMD,HFMD_39_01.jpg,exact (MD5),True,0,1.0,348,confirmed,False
+HFMD,HFMD_144_01.jpg,HFMD,HFMD_144_01.jpg,exact (MD5),True,0,1.0,345,confirmed,False
+HFMD,HFMD_80_01.jpg,HFMD,HFMD_80_01.jpg,exact (MD5),True,0,1.0,332,confirmed,False
+HFMD,HFMD_121_01.jpg,HFMD,HFMD_121_01.jpg,exact (MD5),True,0,1.0,331,confirmed,False
+HFMD,HFMD_09_01.jpg,HFMD,HFMD_09_01.jpg,exact (MD5),True,0,1.0,330,confirmed,False
+HFMD,HFMD_31_01.jpg,HFMD,HFMD_31_01.jpg,exact (MD5),True,0,1.0,321,confirmed,False
+HFMD,HFMD_42_01.jpg,HFMD,HFMD_42_01.jpg,exact (MD5),True,0,1.0,318,confirmed,False
+HFMD,HFMD_90_02.jpg,HFMD,HFMD_90_02.jpg,exact (MD5),True,0,1.0,318,confirmed,False
+HFMD,HFMD_26_01.jpg,HFMD,HFMD_26_01.jpg,exact (MD5),True,0,1.0,316,confirmed,False
+HFMD,HFMD_97_01.jpg,HFMD,HFMD_97_01.jpg,exact (MD5),True,0,1.0,316,confirmed,False
+HFMD,HFMD_17_01.jpg,HFMD,HFMD_17_01.jpg,exact (MD5),True,0,1.0,311,confirmed,False
+HFMD,HFMD_10_01.jpg,HFMD,HFMD_10_01.jpg,exact (MD5),True,0,1.0,307,confirmed,False
+HFMD,HFMD_38_01.jpg,HFMD,HFMD_38_01.jpg,exact (MD5),True,0,1.0,303,confirmed,False
+HFMD,HFMD_114_02.jpg,HFMD,HFMD_114_02.jpg,exact (MD5),True,0,1.0,296,confirmed,False
+HFMD,HFMD_104_01.jpg,HFMD,HFMD_104_01.jpg,exact (MD5),True,0,1.0,280,confirmed,False
+HFMD,HFMD_16_01.jpg,HFMD,HFMD_16_01.jpg,exact (MD5),True,0,1.0,275,confirmed,False
+HFMD,HFMD_57_04.jpg,HFMD,HFMD_57_04.jpg,exact (MD5),True,0,1.0,274,confirmed,False
+HFMD,HFMD_112_01.jpg,HFMD,HFMD_112_01.jpg,exact (MD5),True,0,1.0,269,confirmed,False
+HFMD,HFMD_22_01.jpg,HFMD,HFMD_22_01.jpg,exact (MD5),True,0,1.0,269,confirmed,False
+HFMD,HFMD_69_02.jpg,HFMD,HFMD_69_02.jpg,exact (MD5),True,0,1.0,269,confirmed,False
+HFMD,HFMD_25_01.jpg,HFMD,HFMD_25_01.jpg,exact (MD5),True,0,1.0,268,confirmed,False
+HFMD,HFMD_117_01.jpg,HFMD,HFMD_117_01.jpg,exact (MD5),True,0,1.0,263,confirmed,False
+HFMD,HFMD_114_01.jpg,HFMD,HFMD_114_01.jpg,exact (MD5),True,0,1.0,260,confirmed,False
+HFMD,HFMD_16_02.jpg,HFMD,HFMD_16_02.jpg,exact (MD5),True,0,1.0,257,confirmed,False
+HFMD,HFMD_69_01.jpg,HFMD,HFMD_69_01.jpg,exact (MD5),True,0,1.0,257,confirmed,False
+HFMD,HFMD_106_01.jpg,HFMD,HFMD_106_01.jpg,exact (MD5),True,0,1.0,254,confirmed,False
+HFMD,HFMD_115_01.jpg,HFMD,HFMD_115_01.jpg,exact (MD5),True,0,1.0,248,confirmed,False
+HFMD,HFMD_57_01.jpg,HFMD,HFMD_57_01.jpg,exact (MD5),True,0,1.0,248,confirmed,False
+HFMD,HFMD_73_01.jpg,HFMD,HFMD_73_01.jpg,exact (MD5),True,0,1.0,242,confirmed,False
+HFMD,HFMD_129_01.jpg,HFMD,HFMD_129_01.jpg,exact (MD5),True,0,1.0,240,confirmed,False
+HFMD,HFMD_82_01.jpg,HFMD,HFMD_82_01.jpg,exact (MD5),True,0,1.0,240,confirmed,False
+HFMD,HFMD_11_01.jpg,HFMD,HFMD_11_01.jpg,exact (MD5),True,0,1.0,234,confirmed,False
+HFMD,HFMD_74_01.jpg,HFMD,HFMD_74_01.jpg,exact (MD5),True,0,1.0,234,confirmed,False
+HFMD,HFMD_139_01.jpg,HFMD,HFMD_139_01.jpg,exact (MD5),True,0,1.0,229,confirmed,False
+HFMD,HFMD_92_01.jpg,HFMD,HFMD_92_01.jpg,exact (MD5),True,0,1.0,228,confirmed,False
+HFMD,HFMD_18_01.jpg,HFMD,HFMD_18_01.jpg,exact (MD5),True,0,1.0,220,confirmed,False
+HFMD,HFMD_87_01.jpg,HFMD,HFMD_87_01.jpg,exact (MD5),True,0,1.0,220,confirmed,False
+HFMD,HFMD_110_01.jpg,HFMD,HFMD_110_01.jpg,exact (MD5),True,0,1.0,219,confirmed,False
+HFMD,HFMD_08_01.jpg,HFMD,HFMD_08_01.jpg,exact (MD5),True,0,1.0,211,confirmed,False
+HFMD,HFMD_118_01.jpg,HFMD,HFMD_118_01.jpg,exact (MD5),True,0,1.0,210,confirmed,False
+HFMD,HFMD_83_02.jpg,HFMD,HFMD_83_02.jpg,exact (MD5),True,0,1.0,208,confirmed,False
+HFMD,HFMD_128_01.jpg,HFMD,HFMD_128_01.jpg,exact (MD5),True,0,1.0,205,confirmed,False
+HFMD,HFMD_127_01.jpg,HFMD,HFMD_127_01.jpg,exact (MD5),True,0,1.0,203,confirmed,False
+HFMD,HFMD_59_01.jpg,HFMD,HFMD_59_01.jpg,exact (MD5),True,0,1.0,198,confirmed,False
+HFMD,HFMD_116_01.jpg,HFMD,HFMD_116_01.jpg,exact (MD5),True,0,1.0,192,confirmed,False
+HFMD,HFMD_64_01.jpg,HFMD,HFMD_64_01.jpg,exact (MD5),True,0,1.0,192,confirmed,False
+HFMD,HFMD_90_01.jpg,HFMD,HFMD_90_01.jpg,exact (MD5),True,0,1.0,180,confirmed,False
+HFMD,HFMD_123_01.jpg,HFMD,HFMD_123_01.jpg,exact (MD5),True,0,1.0,174,confirmed,False
+HFMD,HFMD_16_03.jpg,HFMD,HFMD_16_03.jpg,exact (MD5),True,0,1.0,174,confirmed,False
+HFMD,HFMD_117_02.jpg,HFMD,HFMD_117_02.jpg,exact (MD5),True,0,1.0,171,confirmed,False
+HFMD,HFMD_12_01.jpg,HFMD,HFMD_12_01.jpg,exact (MD5),True,0,1.0,167,confirmed,False
+HFMD,HFMD_75_01.jpg,HFMD,HFMD_75_01.jpg,exact (MD5),True,0,1.0,167,confirmed,False
+HFMD,HFMD_37_01.jpg,HFMD,HFMD_37_01.jpg,exact (MD5),True,0,1.0,157,confirmed,False
+HFMD,HFMD_109_01.jpg,HFMD,HFMD_109_01.jpg,exact (MD5),True,0,1.0,156,confirmed,False
+HFMD,HFMD_55_01.jpg,HFMD,HFMD_55_01.jpg,exact (MD5),True,0,1.0,156,confirmed,False
+HFMD,HFMD_105_01.jpg,HFMD,HFMD_105_01.jpg,exact (MD5),True,0,1.0,150,confirmed,False
+HFMD,HFMD_48_01.jpg,HFMD,HFMD_48_01.jpg,exact (MD5),True,0,1.0,148,confirmed,False
+HFMD,HFMD_120_01.jpg,HFMD,HFMD_120_01.jpg,exact (MD5),True,0,1.0,143,confirmed,False
+HFMD,HFMD_53_01.jpg,HFMD,HFMD_53_01.jpg,exact (MD5),True,0,1.0,143,confirmed,False
+HFMD,HFMD_40_01.jpg,HFMD,HFMD_40_01.jpg,exact (MD5),True,0,1.0,142,confirmed,False
+HFMD,HFMD_63_03.jpg,HFMD,HFMD_63_03.jpg,exact (MD5),True,0,1.0,140,confirmed,False
+HFMD,HFMD_101_01.jpg,HFMD,HFMD_101_01.jpg,exact (MD5),True,0,1.0,138,confirmed,False
+HFMD,HFMD_50_01.jpg,HFMD,HFMD_50_01.jpg,exact (MD5),True,0,1.0,136,confirmed,False
+HFMD,HFMD_122_01.jpg,HFMD,HFMD_122_01.jpg,exact (MD5),True,0,1.0,133,confirmed,False
+HFMD,HFMD_136_01.jpg,HFMD,HFMD_136_01.jpg,exact (MD5),True,0,1.0,132,confirmed,False
+HFMD,HFMD_62_01.jpg,HFMD,HFMD_62_01.jpg,exact (MD5),True,0,1.0,127,confirmed,False
+HFMD,HFMD_32_01.jpg,HFMD,HFMD_32_01.jpg,exact (MD5),True,0,1.0,124,confirmed,False
+HFMD,HFMD_74_02.jpg,HFMD,HFMD_74_02.jpg,exact (MD5),True,0,1.0,120,confirmed,False
+HFMD,HFMD_94_01.jpg,HFMD,HFMD_94_01.jpg,exact (MD5),True,0,1.0,120,confirmed,False
+HFMD,HFMD_89_01.jpg,HFMD,HFMD_89_01.jpg,exact (MD5),True,0,1.0,116,confirmed,False
+HFMD,HFMD_49_01.jpg,HFMD,HFMD_49_01.jpg,exact (MD5),True,0,1.0,115,confirmed,False
+HFMD,HFMD_57_02.jpg,HFMD,HFMD_57_02.jpg,exact (MD5),True,0,1.0,115,confirmed,False
+HFMD,HFMD_46_01.jpg,HFMD,HFMD_46_01.jpg,exact (MD5),True,0,1.0,111,confirmed,False
+HFMD,HFMD_126_01.jpg,HFMD,HFMD_126_01.jpg,exact (MD5),True,0,1.0,106,confirmed,False
+HFMD,HFMD_23_01.jpg,HFMD,HFMD_23_01.jpg,exact (MD5),True,0,1.0,104,confirmed,False
+HFMD,HFMD_41_01.jpg,HFMD,HFMD_41_01.jpg,exact (MD5),True,0,1.0,101,confirmed,False
+HFMD,HFMD_83_01.jpg,HFMD,HFMD_83_01.jpg,exact (MD5),True,0,1.0,100,confirmed,False
+HFMD,HFMD_70_01.jpg,HFMD,HFMD_70_01.jpg,exact (MD5),True,0,1.0,94,confirmed,False
+HFMD,HFMD_63_02.jpg,HFMD,HFMD_63_02.jpg,exact (MD5),True,0,1.0,93,confirmed,False
+HFMD,HFMD_51_01.jpg,HFMD,HFMD_51_01.jpg,exact (MD5),True,0,1.0,84,confirmed,False
+HFMD,HFMD_63_01.jpg,HFMD,HFMD_63_01.jpg,exact (MD5),True,0,1.0,70,confirmed,False
+HFMD,HFMD_107_01.jpg,HFMD,HFMD_107_01.jpg,exact (MD5),True,0,1.0,30,confirmed,False
+Healthy,normal51.png,Healthy,HEALTHY_85_01.jpg,near-identical (dHash/correlation),False,0,1.0,277,confirmed,False
+Healthy,normal41.png,Healthy,HEALTHY_86_01.jpg,near-identical (dHash/correlation),False,2,1.0,206,confirmed,False
+Healthy,normal251.png,Healthy,HEALTHY_78_01.jpg,near-identical (dHash/correlation),False,0,0.9999,195,confirmed,False
+Healthy,normal18.png,Healthy,HEALTHY_84_01.jpg,near-identical (dHash/correlation),False,1,0.9997,177,confirmed,False
+Healthy,normal1.png,Healthy,HEALTHY_101_01.jpg,near-identical (dHash/correlation),False,0,1.0,163,confirmed,False
+Healthy,normal42.png,Healthy,HEALTHY_79_01.jpg,near-identical (dHash/correlation),False,1,1.0,120,confirmed,False
+Healthy,normal12.png,Healthy,HEALTHY_103_01.jpg,near-identical (dHash/correlation),False,0,1.0,76,confirmed,False
+Healthy,normal13.png,Healthy,HEALTHY_97_01.jpg,near-identical (dHash/correlation),False,1,1.0,57,confirmed,False
+Healthy,normal10.png,Healthy,HEALTHY_98_01.jpg,near-identical (dHash/correlation),False,0,0.9999,44,confirmed,False
+Healthy,normal91.png,Healthy,HEALTHY_80_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,0,0.978,365,confirmed,False
+Healthy,normal246.png,Healthy,HEALTHY_60_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.7795,16,confirmed,False
+Measles,measles5.png,Measles,MSL_45_01.jpg,near-identical (dHash/correlation),False,0,0.9999,389,confirmed,False
+Measles,measles1.png,Measles,MSL_43_01.jpg,near-identical (dHash/correlation),False,0,1.0,373,confirmed,False
+Measles,measles29.png,Measles,MSL_44_01.jpg,near-identical (dHash/correlation),False,0,1.0,189,confirmed,False
+Measles,measles67.png,Measles,MSL_46_01.jpg,near-identical (dHash/correlation),False,1,0.9999,105,confirmed,False
+Measles,measles6.png,Measles,MSL_16_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,16,0.677,256,confirmed,False
+Measles,measles8.png,Measles,MSL_18_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.7073,185,confirmed,False
+Measles,measles16.png,Measles,MSL_22_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,23,0.6242,183,confirmed,False
+Measles,measles3.png,Measles,MSL_12_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,17,0.7534,151,confirmed,False
+Measles,measles30.png,Measles,MSL_18_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,5,0.8427,149,confirmed,False
+Measles,measles22.png,Measles,MSL_38_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.7106,144,confirmed,False
+Measles,measles12.png,Measles,MSL_36_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,10,0.9383,104,confirmed,False
+Measles,measles48.png,Measles,MSL_38_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,15,0.6892,100,confirmed,False
+Measles,measles37.png,Measles,MSL_34_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,21,0.6251,91,confirmed,False
+Measles,measles11.png,Measles,MSL_20_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,9,0.9118,86,confirmed,False
+Measles,measles60.png,Measles,MSL_24_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,19,0.6732,47,confirmed,False
+Measles,measles20.png,Measles,MSL_25_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,8,0.8442,35,confirmed,False
+Measles,measles18.png,Measles,MSL_05_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,12,0.8303,33,confirmed,False
+Measles,measles66.png,Measles,MSL_46_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,19,0.4899,26,confirmed,False
+Measles,measles14.png,Measles,MSL_32_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,12,0.7053,25,confirmed,False
+Measles,measles35.png,Measles,MSL_40_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,18,0.493,25,confirmed,False
+Measles,measles10.png,Measles,MSL_19_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.6692,23,confirmed,False
+Measles,measles69.png,Measles,MSL_34_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,19,0.4608,23,probable,False
+Measles,measles21.png,Measles,MSL_11_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,24,0.9334,20,confirmed,False
+Monkeypox,monkeypox143.png,Monkeypox,MKP_108_02.jpg,near-identical (dHash/correlation),False,0,0.9999,507,confirmed,False
+Monkeypox,monkeypox141.png,Monkeypox,MKP_108_01.jpg,near-identical (dHash/correlation),False,0,1.0,474,confirmed,False
+Monkeypox,monkeypox106.png,Monkeypox,MKP_103_01.jpg,near-identical (dHash/correlation),False,1,0.9999,462,confirmed,False
+Monkeypox,monkeypox144.png,Monkeypox,MKP_108_03.jpg,near-identical (dHash/correlation),False,0,1.0,453,confirmed,False
+Monkeypox,monkeypox265.png,Monkeypox,MKP_118_01.jpg,near-identical (dHash/correlation),False,0,0.9999,451,confirmed,False
+Monkeypox,monkeypox168.png,Monkeypox,MKP_128_01.jpg,near-identical (dHash/correlation),False,0,0.9998,447,confirmed,False
+Monkeypox,monkeypox219.png,Monkeypox,MKP_122_01.jpg,near-identical (dHash/correlation),False,0,1.0,445,confirmed,False
+Monkeypox,monkeypox220.png,Monkeypox,MKP_122_02.jpg,near-identical (dHash/correlation),False,1,0.9999,432,confirmed,False
+Monkeypox,monkeypox27.png,Monkeypox,MKP_113_03.jpg,near-identical (dHash/correlation),False,0,0.9999,427,confirmed,False
+Monkeypox,monkeypox81.png,Monkeypox,MKP_110_01.jpg,near-identical (dHash/correlation),False,1,1.0,411,confirmed,False
+Monkeypox,monkeypox137.png,Monkeypox,MKP_112_01.jpg,near-identical (dHash/correlation),False,0,1.0,401,confirmed,False
+Monkeypox,monkeypox163.png,Monkeypox,MKP_126_01.jpg,near-identical (dHash/correlation),False,0,0.9999,373,confirmed,False
+Monkeypox,monkeypox150.png,Monkeypox,MKP_114_01.jpg,near-identical (dHash/correlation),False,0,1.0,353,confirmed,False
+Monkeypox,monkeypox185.png,Monkeypox,MKP_124_01.jpg,near-identical (dHash/correlation),False,0,0.9999,338,confirmed,False
+Monkeypox,monkeypox108.png,Monkeypox,MKP_106_01.jpg,near-identical (dHash/correlation),False,0,0.9999,318,confirmed,False
+Monkeypox,monkeypox160.png,Monkeypox,MKP_132_01.jpg,near-identical (dHash/correlation),False,0,0.9999,315,confirmed,False
+Monkeypox,monkeypox140.png,Monkeypox,MKP_120_01.jpg,near-identical (dHash/correlation),False,0,0.9999,301,confirmed,False
+Monkeypox,monkeypox118.png,Monkeypox,MKP_119_01.jpg,near-identical (dHash/correlation),False,0,0.9999,279,confirmed,False
+Monkeypox,monkeypox187.png,Monkeypox,MKP_124_02.jpg,near-identical (dHash/correlation),False,1,0.9994,271,confirmed,False
+Monkeypox,monkeypox131.png,Monkeypox,MKP_34_02.jpg,near-identical (dHash/correlation),False,0,0.9998,261,confirmed,False
+Monkeypox,monkeypox105.png,Monkeypox,MKP_102_01.jpg,near-identical (dHash/correlation),False,0,0.9996,260,confirmed,False
+Monkeypox,monkeypox67.png,Monkeypox,MKP_87_03.jpg,near-identical (dHash/correlation),False,0,1.0,252,confirmed,False
+Monkeypox,monkeypox264.png,Monkeypox,MKP_105_02.jpg,near-identical (dHash/correlation),False,1,0.9999,233,confirmed,False
+Monkeypox,monkeypox119.png,Monkeypox,MKP_119_02.jpg,near-identical (dHash/correlation),False,0,0.9999,212,confirmed,False
+Monkeypox,monkeypox107.png,Monkeypox,MKP_104_01.jpg,near-identical (dHash/correlation),False,0,0.9998,157,confirmed,False
+Monkeypox,monkeypox120.png,Monkeypox,MKP_34_01.jpg,near-identical (dHash/correlation),False,0,0.9998,157,confirmed,False
+Monkeypox,monkeypox142.png,Monkeypox,MKP_34_03.jpg,near-identical (dHash/correlation),False,0,0.9999,130,confirmed,False
+Monkeypox,monkeypox208.png,Monkeypox,MKP_117_01.jpg,near-identical (dHash/correlation),False,1,0.9999,53,confirmed,False
+Monkeypox,monkeypox249.png,Monkeypox,MKP_116_01.jpg,near-identical (dHash/correlation),False,2,0.9998,49,confirmed,False
+Monkeypox,monkeypox80.png,Monkeypox,MKP_115_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,1,0.9769,405,confirmed,False
+Monkeypox,monkeypox26.png,Monkeypox,MKP_113_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,1,0.9771,402,confirmed,False
+Monkeypox,monkeypox25.png,Monkeypox,MKP_113_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,2,0.9593,365,confirmed,False
+Monkeypox,monkeypox56.png,Monkeypox,MKP_17_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,11,0.7197,249,confirmed,False
+Monkeypox,monkeypox195.png,Monkeypox,MKP_14_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,23,0.7154,246,confirmed,False
+Monkeypox,monkeypox55.png,Monkeypox,MKP_17_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,18,0.6385,236,confirmed,False
+Monkeypox,monkeypox193.png,Monkeypox,MKP_12_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,9,0.8698,220,confirmed,False
+Monkeypox,monkeypox209.png,Monkeypox,MKP_17_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.7109,220,confirmed,False
+Monkeypox,monkeypox192.png,Monkeypox,MKP_11_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,18,0.8265,209,confirmed,False
+Monkeypox,monkeypox263.png,Monkeypox,MKP_105_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,1,0.9738,206,confirmed,False
+Monkeypox,monkeypox83.png,Monkeypox,MKP_17_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,17,0.7201,191,confirmed,False
+Monkeypox,monkeypox237.png,Monkeypox,MKP_17_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,25,0.6883,180,confirmed,False
+Monkeypox,monkeypox59.png,Monkeypox,MKP_17_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,23,0.5826,175,confirmed,False
+Monkeypox,monkeypox98.png,Monkeypox,MKP_34_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,22,0.4751,168,confirmed,False
+Monkeypox,monkeypox147.png,Monkeypox,MKP_42_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,22,0.5326,157,confirmed,False
+Monkeypox,monkeypox211.png,Monkeypox,MKP_139_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,2,0.9399,154,confirmed,False
+Monkeypox,monkeypox72.png,Monkeypox,MKP_47_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.6548,154,confirmed,False
+Monkeypox,monkeypox194.png,Monkeypox,MKP_13_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.7771,153,confirmed,False
+Monkeypox,monkeypox210.png,Monkeypox,MKP_17_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,13,0.6177,146,confirmed,False
+Monkeypox,monkeypox169.png,Monkeypox,MKP_14_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.7061,144,confirmed,False
+Monkeypox,monkeypox198.png,Monkeypox,MKP_16_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.5978,138,confirmed,False
+Monkeypox,monkeypox189.png,Monkeypox,MKP_124_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.5368,135,confirmed,False
+Monkeypox,monkeypox207.png,Monkeypox,MKP_17_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,15,0.633,135,confirmed,False
+Monkeypox,monkeypox104.png,Monkeypox,MKP_04_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,24,0.3501,134,confirmed,False
+Monkeypox,monkeypox58.png,Monkeypox,MKP_04_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.6519,133,confirmed,False
+Monkeypox,monkeypox97.png,Monkeypox,MKP_17_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,17,0.6139,132,confirmed,False
+Monkeypox,monkeypox1.png,Monkeypox,MKP_43_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,11,0.4261,130,confirmed,False
+Monkeypox,monkeypox215.png,Monkeypox,MKP_25_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,11,0.7555,129,confirmed,False
+Monkeypox,monkeypox116.png,Monkeypox,MKP_38_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,22,0.3575,118,confirmed,False
+Monkeypox,monkeypox127.png,Monkeypox,MKP_48_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,15,0.3505,108,confirmed,False
+Monkeypox,monkeypox79.png,Monkeypox,MKP_24_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,25,0.5737,98,confirmed,False
+Monkeypox,monkeypox129.png,Monkeypox,MKP_09_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,22,0.5365,94,confirmed,False
+Monkeypox,monkeypox212.png,Monkeypox,MKP_139_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,9,0.8271,94,confirmed,False
+Monkeypox,monkeypox110.png,Monkeypox,MKP_47_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,21,0.5983,91,confirmed,False
+Monkeypox,monkeypox122.png,Monkeypox,MKP_139_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,15,0.6256,91,confirmed,False
+Monkeypox,monkeypox126.png,Monkeypox,MKP_52_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.4357,79,confirmed,False
+Monkeypox,monkeypox85.png,Monkeypox,MKP_09_03.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,27,0.5697,79,confirmed,False
+Monkeypox,monkeypox8.png,Monkeypox,MKP_43_03.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,21,0.3908,78,confirmed,False
+Monkeypox,monkeypox114.png,Monkeypox,MKP_17_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,15,0.6193,76,confirmed,False
+Monkeypox,monkeypox214.png,Monkeypox,MKP_25_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,16,0.81,69,confirmed,False
+Monkeypox,monkeypox70.png,Monkeypox,MKP_49_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,23,0.4462,69,confirmed,False
+Monkeypox,monkeypox130.png,Monkeypox,MKP_43_03.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,21,0.4145,63,confirmed,False
+Monkeypox,monkeypox278.png,Monkeypox,MKP_124_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.4893,63,confirmed,False
+Monkeypox,monkeypox86.png,Monkeypox,MKP_09_03.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,26,0.6195,60,confirmed,False
+Monkeypox,monkeypox240.png,Monkeypox,MKP_48_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,23,0.34,59,confirmed,False
+Monkeypox,monkeypox5.png,Monkeypox,MKP_43_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.2391,59,confirmed,False
+Monkeypox,monkeypox60.png,Monkeypox,MKP_17_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.6342,59,confirmed,False
+Monkeypox,monkeypox69.png,Monkeypox,MKP_48_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,22,0.3166,59,confirmed,False
+Monkeypox,monkeypox44.png,Monkeypox,MKP_49_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,15,0.4306,58,confirmed,False
+Monkeypox,monkeypox123.png,Monkeypox,MKP_139_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.7585,57,confirmed,False
+Monkeypox,monkeypox176.png,Monkeypox,MKP_43_03.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,23,0.6889,57,confirmed,False
+Monkeypox,monkeypox29.png,Monkeypox,MKP_120_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,15,0.5729,56,confirmed,False
+Monkeypox,monkeypox279.png,Monkeypox,MKP_124_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,22,0.6716,55,confirmed,False
+Monkeypox,monkeypox40.png,Monkeypox,MKP_09_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,18,0.4889,53,confirmed,False
+Monkeypox,monkeypox197.png,Monkeypox,MKP_15_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,22,0.7077,52,confirmed,False
+Monkeypox,monkeypox271.png,Monkeypox,MKP_22_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,17,0.6638,51,confirmed,False
+Monkeypox,monkeypox125.png,Monkeypox,MKP_09_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,19,0.4483,50,confirmed,False
+Monkeypox,monkeypox186.png,Monkeypox,MKP_43_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.4248,49,confirmed,False
+Monkeypox,monkeypox256.png,Monkeypox,MKP_39_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,16,0.4654,47,confirmed,False
+Monkeypox,monkeypox102.png,Monkeypox,MKP_105_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,19,0.5324,42,confirmed,False
+Monkeypox,monkeypox41.png,Monkeypox,MKP_09_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,23,0.5588,41,confirmed,False
+Monkeypox,monkeypox57.png,Monkeypox,MKP_04_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,16,0.4653,41,confirmed,False
+Monkeypox,monkeypox6.png,Monkeypox,MKP_43_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.5561,40,confirmed,False
+Monkeypox,monkeypox133.png,Monkeypox,MKP_33_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,19,0.5965,39,confirmed,False
+Monkeypox,monkeypox173.png,Monkeypox,MKP_31_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,26,0.7448,39,probable,False
+Monkeypox,monkeypox24.png,Monkeypox,MKP_50_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,25,0.5103,35,probable,False
+Monkeypox,monkeypox155.png,Monkeypox,MKP_43_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,21,0.4514,33,confirmed,False
+Monkeypox,monkeypox164.png,Monkeypox,MKP_04_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,10,0.6425,32,confirmed,False
+Monkeypox,monkeypox124.png,Monkeypox,MKP_09_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,21,0.6422,31,confirmed,False
+Monkeypox,monkeypox199.png,Monkeypox,MKP_138_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.4843,28,confirmed,False
+Monkeypox,monkeypox4.png,Monkeypox,MKP_120_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,22,0.4927,28,confirmed,False
+Monkeypox,monkeypox30.png,Monkeypox,MKP_120_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,25,0.6224,27,probable,False
+Monkeypox,monkeypox90.png,Monkeypox,MKP_04_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,23,0.3943,26,confirmed,False
+Monkeypox,monkeypox96.png,Monkeypox,MKP_09_03.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,18,0.4229,26,confirmed,False
+Monkeypox,monkeypox132.png,Monkeypox,MKP_48_03.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,17,0.5788,25,probable,False
+Monkeypox,monkeypox77.png,Monkeypox,MKP_138_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.3735,24,confirmed,False
+Monkeypox,monkeypox274.png,Monkeypox,MKP_23_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,17,0.7588,23,confirmed,False
+Monkeypox,monkeypox152.png,Monkeypox,MKP_21_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.7027,22,confirmed,False
+Monkeypox,monkeypox251.png,Monkeypox,MKP_09_03.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,23,0.6487,21,confirmed,False
+Monkeypox,monkeypox64.png,Monkeypox,MKP_116_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,11,0.7928,21,confirmed,False
+Monkeypox,monkeypox262.png,Monkeypox,MKP_46_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,8,0.4933,20,confirmed,False
+Monkeypox,monkeypox232.png,Monkeypox,MKP_19_02.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,21,0.3499,18,probable,False
+Monkeypox,monkeypox250.png,Monkeypox,MKP_116_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.6331,16,confirmed,False
+Monkeypox,monkeypox234.png,Monkeypox,MKP_19_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,14,0.7032,15,probable,False
+Monkeypox,monkeypox92.png,Monkeypox,MKP_22_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,20,0.4861,15,confirmed,False
+Monkeypox,monkeypox89.png,Monkeypox,MKP_04_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,26,0.6064,14,confirmed,False
+Monkeypox,monkeypox101.png,Monkeypox,MKP_32_03.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,27,0.397,13,probable,False
+Monkeypox,monkeypox7.png,Monkeypox,MKP_43_01.jpg,keypoint match (SIFT+RANSAC): crop/mask/recolour/rescale,False,19,0.3978,11,confirmed,False
