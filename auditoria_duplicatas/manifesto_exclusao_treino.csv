@@ -1,0 +1,7 @@
+﻿"Hash","Fold","Tipo","Caminho","Motivo"
+"3D50FC16C4A7D426779E8557BE1F9B387248DDF7191FBDA9F7B75F2DE8897EB9","fold3","Original","Original Images\Original Images\FOLDS\fold3\Train\Chickenpox\CHP_26_01.jpg","Duplicidade com Valid ou Test"
+"3D50FC16C4A7D426779E8557BE1F9B387248DDF7191FBDA9F7B75F2DE8897EB9","fold4","Original","Original Images\Original Images\FOLDS\fold4\Train\Chickenpox\CHP_62_01.jpg","Duplicidade com Valid ou Test"
+"3D50FC16C4A7D426779E8557BE1F9B387248DDF7191FBDA9F7B75F2DE8897EB9","fold5","Original","Original Images\Original Images\FOLDS\fold5\Train\Chickenpox\CHP_62_01.jpg","Duplicidade com Valid ou Test"
+"3D50FC16C4A7D426779E8557BE1F9B387248DDF7191FBDA9F7B75F2DE8897EB9","fold3","Aumentada","Augmented Images\Augmented Images\FOLDS_AUG\fold3_AUG\Train\Chickenpox\CHP_26_01_4.jpg","Duplicidade com Valid ou Test"
+"3D50FC16C4A7D426779E8557BE1F9B387248DDF7191FBDA9F7B75F2DE8897EB9","fold5","Aumentada","Augmented Images\Augmented Images\FOLDS_AUG\fold5_AUG\Train\Chickenpox\CHP_62_01_1.jpg","Duplicidade com Valid ou Test"
+"3D50FC16C4A7D426779E8557BE1F9B387248DDF7191FBDA9F7B75F2DE8897EB9","fold5","Aumentada","Augmented Images\Augmented Images\FOLDS_AUG\fold5_AUG\Train\Chickenpox\CHP_62_01_4.jpg","Duplicidade com Valid ou Test"
