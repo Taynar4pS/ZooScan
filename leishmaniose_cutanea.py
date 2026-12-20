@@ -1,13 +1,16 @@
 """Baixa figuras de artigos abertos (CC BY / CC0) sobre leishmaniose cutanea no Europe PMC.
 
-Uso:  python baixar_leishmaniose.py
+Uso:  python leishmaniose_cutanea.py
 Usa somente a biblioteca padrao do Python (3.8 ou mais novo).
+Pode ser interrompido (Ctrl+C) e rodado de novo: continua de onde parou.
 """
 import csv
+import html
 import io
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -22,6 +25,7 @@ CONSULTA = (
 SAIDA = Path("leishmaniose")
 XLINK = "{http://www.w3.org/1999/xlink}href"
 EXTENSOES = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".gif")
+ERROS_TEMPORARIOS = (429, 500, 502, 503, 504)
 
 # Titulo sobre animais/vetores: o artigo inteiro e ignorado (a menos que cite humanos)
 ANIMAL = re.compile(
@@ -46,25 +50,44 @@ NAO_CLINICA = re.compile(
 )
 
 
-def baixar(url, tentativas=3):
+def baixar(url, tentativas=5):
+    """Baixa a URL. Repete com espera crescente se o servidor estiver instavel (503 etc.)."""
     pedido = urllib.request.Request(url, headers={"User-Agent": "dataset-leishmaniose/1.0"})
     for n in range(tentativas):
         try:
-            with urllib.request.urlopen(pedido, timeout=90) as resposta:
+            with urllib.request.urlopen(pedido, timeout=120) as resposta:
                 return resposta.read()
+        except urllib.error.HTTPError as erro:
+            if erro.code not in ERROS_TEMPORARIOS or n == tentativas - 1:
+                raise
+            time.sleep(5 * 2**n)
         except Exception:
             if n == tentativas - 1:
                 raise
-            time.sleep(3 * (n + 1))
+            time.sleep(5 * (n + 1))
+
+
+def contar_artigos():
+    parametros = urllib.parse.urlencode({"query": CONSULTA, "format": "json", "pageSize": 1})
+    return json.loads(baixar(f"{API}/search?{parametros}")).get("hitCount", 0)
 
 
 def buscar_artigos():
+    """Entrega os artigos pagina a pagina, para o processamento comecar sem esperar a lista toda."""
     cursor = "*"
+    pagina = 0
     while True:
+        pagina += 1
+        print(f"  (buscando a pagina {pagina} da lista de artigos...)", flush=True)
         parametros = urllib.parse.urlencode(
             {"query": CONSULTA, "format": "json", "pageSize": 100, "cursorMark": cursor}
         )
-        dados = json.loads(baixar(f"{API}/search?{parametros}"))
+        try:
+            dados = json.loads(baixar(f"{API}/search?{parametros}"))
+        except Exception as erro:
+            print(f"\nBusca interrompida na pagina {pagina}: {type(erro).__name__}: {erro}")
+            print("Rode o script de novo: ele continua de onde parou.")
+            return
         for item in dados["resultList"]["result"]:
             if item.get("pmcid"):
                 yield item
@@ -72,6 +95,11 @@ def buscar_artigos():
         if not proximo or proximo == cursor or not dados["resultList"]["result"]:
             return
         cursor = proximo
+
+
+def limpar_titulo(titulo):
+    """Tira as etiquetas <i>...</i> que o Europe PMC manda escapadas no titulo."""
+    return " ".join(re.sub(r"<[^>]+>", "", html.unescape(titulo)).split())
 
 
 def texto(elemento):
@@ -118,7 +146,7 @@ def extrair_do_zip(conteudo_zip, nome_figura):
 
 
 def processar(artigo):
-    pmcid, titulo = artigo["pmcid"], artigo.get("title", "")
+    pmcid, titulo = artigo["pmcid"], limpar_titulo(artigo.get("title", ""))
     if ANIMAL.search(titulo) and not HUMANO.search(titulo):
         return []
     if VISCERAL.search(titulo) and not PELE.search(titulo):
@@ -128,7 +156,12 @@ def processar(artigo):
     lista = list(figuras(raiz))
     if not licenca or not lista:
         return []
-    pacote = baixar(f"{API}/{pmcid}/supplementaryFiles")
+    try:
+        pacote = baixar(f"{API}/{pmcid}/supplementaryFiles")
+    except urllib.error.HTTPError as erro:
+        if erro.code == 404:  # artigo sem pacote de arquivos: nao ha imagens para baixar
+            return []
+        raise
     linhas = []
     for numero, (nome, legenda) in enumerate(lista, 1):
         achado = extrair_do_zip(pacote, nome)
@@ -155,35 +188,43 @@ def processar(artigo):
 def main():
     SAIDA.mkdir(exist_ok=True)
     manifesto = SAIDA / "manifesto.csv"
+    progresso = SAIDA / "processados.txt"  # todo artigo concluido, mesmo sem figuras
     campos = ["arquivo", "pmcid", "licenca", "titulo", "legenda", "link"]
     feitos = set()
     if manifesto.exists():
         with manifesto.open(encoding="utf-8-sig", newline="") as f:
-            feitos = {linha["pmcid"] for linha in csv.DictReader(f)}
+            feitos |= {linha["pmcid"] for linha in csv.DictReader(f)}
+    if progresso.exists():
+        feitos |= set(progresso.read_text(encoding="utf-8").split())
     novo = not manifesto.exists()
 
-    artigos = list(buscar_artigos())
-    print(f"Artigos encontrados: {len(artigos)}")
+    total_busca = contar_artigos()
+    print(f"Artigos na busca: {total_busca} | ja processados antes: {len(feitos)}")
+    print("Os artigos sao processados a medida que a lista chega (a lista toda demora).\n", flush=True)
     total = {"candidatas": 0, "descartadas": 0}
     erros = 0
-    with manifesto.open("a", encoding="utf-8-sig" if novo else "utf-8", newline="") as f:
+    with manifesto.open("a", encoding="utf-8-sig" if novo else "utf-8", newline="") as f, progresso.open(
+        "a", encoding="utf-8"
+    ) as arq_progresso:
         escritor = csv.DictWriter(f, fieldnames=campos)
         if novo:
             escritor.writeheader()
-        for i, artigo in enumerate(artigos, 1):
+        for i, artigo in enumerate(buscar_artigos(), 1):
             if artigo["pmcid"] in feitos:
                 continue
             try:
                 linhas = processar(artigo)
             except Exception as erro:
                 erros += 1
-                print(f"[{i}/{len(artigos)}] {artigo['pmcid']} ERRO: {type(erro).__name__}: {erro}")
+                print(f"[{i}/{total_busca}] {artigo['pmcid']} ERRO: {type(erro).__name__}: {erro}", flush=True)
                 continue
             escritor.writerows(linhas)
             f.flush()
+            arq_progresso.write(artigo["pmcid"] + "\n")
+            arq_progresso.flush()
             for linha in linhas:
                 total["candidatas" if "/candidatas/" in linha["arquivo"] else "descartadas"] += 1
-            print(f"[{i}/{len(artigos)}] {artigo['pmcid']}: {len(linhas)} figura(s)")
+            print(f"[{i}/{total_busca}] {artigo['pmcid']}: {len(linhas)} figura(s)", flush=True)
             time.sleep(0.3)
     print(
         f"\nFim. Candidatas: {total['candidatas']} | Descartadas: {total['descartadas']} "
