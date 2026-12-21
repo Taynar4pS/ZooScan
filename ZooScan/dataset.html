@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataset | ZooScan</title>
+  <meta name="description" content="Classes, quantidade real de imagens e critérios de organização do conjunto de dados do ZooScan.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E4B44'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23F0C020' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/zooscan.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <div class="faixa-experimental" role="note">
+    <div class="recipiente">
+      <strong>Uso experimental</strong>
+      <p>Projeto do 1º Hackathon Tech Girls. Os resultados não são diagnóstico e não substituem avaliação profissional nem exame laboratorial.</p>
+    </div>
+  </div>
+
+  <header class="topo">
+    <div class="recipiente">
+      <a class="marca" href="index.html" aria-label="ZooScan, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#0e4b44"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="#f0c020" stroke-width="3"/></svg>
+        ZooScan
+      </a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="analise.html">Analisar imagem</a></li>
+          <li><a href="dataset.html" aria-current="page">Dataset</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="heroi">
+      <div class="recipiente">
+        <h1>Dataset</h1>
+        <p class="lead">As imagens que alimentam o experimento, com a quantidade real em cada classe. Esta página só mostra números que vieram do inventário do conjunto de dados.</p>
+
+        <div class="nota" id="dataset-pendente">
+          <p><strong>Números ainda não publicados.</strong> <span id="dataset-motivo">Carregando os dados do dataset…</span></p>
+          <p>Enquanto o inventário não for conferido e publicado, a página não mostra contagens, para não exibir valores que não foram verificados.</p>
+        </div>
+
+        <div id="dataset-conteudo" hidden>
+          <p class="pequeno">Total de imagens disponíveis nas classes: <strong id="total-disponiveis"></strong>. Atualizado em: <span id="data-atualizacao"></span>. Origem dos números: <span id="origem-numeros"></span>.</p>
+          <div class="tabela-rolagem">
+            <table class="tabela">
+              <caption class="so-leitor">Imagens por classe</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Classe</th>
+                  <th scope="col" class="num">Disponíveis</th>
+                  <th scope="col" class="num">Usadas no treino</th>
+                  <th scope="col">Proporção</th>
+                  <th scope="col">Observação</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-classes"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="disponivel-treino">
+      <div class="recipiente grade">
+        <h2 id="disponivel-treino">Disponível não é o mesmo que usado no treino</h2>
+        <div>
+          <p><strong>Disponíveis</strong> são as imagens que existem na pasta de cada classe. <strong>Usadas no treino</strong> são as que entraram de fato no treinamento do modelo, depois da curadoria e da divisão entre treino e validação.</p>
+          <p>Por isso as duas colunas podem ter números diferentes. Enquanto a frente de IA não definir a divisão, a coluna de treino mostra “ainda não definido”.</p>
+          <div id="bloco-auxiliares" hidden>
+            <h3>Coleções auxiliares</h3>
+            <p>Estas pastas existem no projeto, mas não são classes e não entram nas contagens acima.</p>
+            <ul id="lista-auxiliares"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="curadoria">
+      <div class="recipiente grade">
+        <h2 id="curadoria">Como as imagens são organizadas</h2>
+        <div>
+          <ol>
+            <li>As imagens são separadas por classe, uma pasta para cada uma.</li>
+            <li>Amostras são selecionadas para cada classe.</li>
+            <li>Duplicatas são identificadas, inclusive entre classes diferentes.</li>
+            <li>Um manifesto registra cada arquivo.</li>
+            <li>Imagens são revisadas manualmente.</li>
+            <li>Novas imagens podem ser incluídas depois, com o mesmo cuidado.</li>
+          </ol>
+          <p>Uma imagem só pertence a uma classe se foi colocada nela depois de revisão. Estar em uma pasta genérica, como a de coleções auxiliares, não define a doença.</p>
+          <div id="bloco-fontes" hidden>
+            <h3>Fontes</h3>
+            <ul id="lista-fontes"></ul>
+          </div>
+          <div id="bloco-criterios" hidden>
+            <h3>Critérios publicados pela frente de IA</h3>
+            <ul id="lista-criterios"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <p>ZooScan, projeto do 1º Hackathon Tech Girls. Tema: saúde pública.</p>
+      <p>Este site usa dados fictícios. Imagens enviadas ficam guardadas por até 24 horas e depois são apagadas.</p>
+    </div>
+  </footer>
+
+  <script src="js/dataset.js"></script>
+</body>
+</html>

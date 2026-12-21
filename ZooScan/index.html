@@ -3,191 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ZooScan: projeto experimental de ciência de dados e visão computacional aplicado à análise de imagens dermatológicas.">
-  <meta name="theme-color" content="#071827">
-  <title>ZooScan | Ciência de Dados & Visão Computacional</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <title>ZooScan: visão computacional para lesões de pele de zoonoses</title>
+  <meta name="description" content="Projeto experimental do 1º Hackathon Tech Girls: análise de imagens de lesões de pele de doenças infecciosas e zoonoses com visão computacional. Não é uma ferramenta de diagnóstico.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E4B44'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23F0C020' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/zooscan.css">
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav container" aria-label="Navegação principal">
-      <a class="brand" href="#inicio" aria-label="ZooScan - início">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>Zoo<span class="brand-accent">Scan</span></span>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <div class="faixa-experimental" role="note">
+    <div class="recipiente">
+      <strong>Uso experimental</strong>
+      <p>Projeto do 1º Hackathon Tech Girls. Os resultados não são diagnóstico e não substituem avaliação profissional nem exame laboratorial.</p>
+    </div>
+  </div>
+
+  <header class="topo">
+    <div class="recipiente">
+      <a class="marca" href="index.html" aria-label="ZooScan, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#0e4b44"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="#f0c020" stroke-width="3"/></svg>
+        ZooScan
       </a>
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-      <div class="nav-links">
-        <a href="#projeto">O projeto</a>
-        <a href="#dataset">Dataset</a>
-        <a href="#metodologia">Metodologia</a>
-        <a href="#tecnologias">Tecnologias</a>
-        <a class="nav-cta" href="#contato">Explorar projeto <span>↗</span></a>
-      </div>
-    </nav>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="analise.html">Analisar imagem</a></li>
+          <li><a href="dataset.html">Dataset</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero section" id="inicio">
-      <div class="hero-glow glow-one"></div>
-      <div class="hero-glow glow-two"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="pulse"></span> PROJETO EM DESENVOLVIMENTO</div>
-          <h1>Ciência de dados<br>que <span class="gradient-text">enxerga além.</span></h1>
-          <p class="hero-lead">ZooScan é um projeto experimental de visão computacional que busca analisar imagens de lesões cutâneas enviadas por usuários e auxiliar na identificação de padrões associados a zoonoses que afetam a pele.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projeto">Conheça o projeto <span>→</span></a>
-            <a class="text-link" href="#dataset">Acompanhe o dataset <span>↘</span></a>
-          </div>
-          <div class="hero-note"><span class="note-line"></span> Pesquisa, dados e inteligência artificial em construção.</div>
-        </div>
-        <div class="hero-visual" aria-label="Ilustração abstrata de análise de imagem por inteligência artificial">
-          <div class="visual-orbit orbit-a"></div>
-          <div class="visual-orbit orbit-b"></div>
-          <div class="scan-frame">
-            <div class="scan-top"><span>IMAGE ANALYSIS</span><span class="scan-live">● LIVE CONCEPT</span></div>
-            <div class="scan-image">
-              <div class="scan-grid"></div>
-              <div class="scan-blob blob-a"></div>
-              <div class="scan-blob blob-b"></div>
-              <div class="scan-blob blob-c"></div>
-              <div class="scan-cross cross-a"></div>
-              <div class="scan-cross cross-b"></div>
-              <div class="scan-corner corner-tl"></div><div class="scan-corner corner-tr"></div>
-              <div class="scan-corner corner-bl"></div><div class="scan-corner corner-br"></div>
-              <div class="scan-target"><span></span></div>
-            </div>
-            <div class="scan-bottom"><span>COMPUTER VISION</span><span class="scan-coords">X: 024 · Y: 108</span></div>
-          </div>
-          <div class="floating-card card-data"><span class="mini-icon">⌘</span><div><strong>DATASET</strong><small>Curadoria em andamento</small></div></div>
-          <div class="floating-card card-ai"><span class="ai-dot"></span><div><strong>AI / CV</strong><small>Pesquisa experimental</small></div></div>
-          <div class="visual-caption">FIG. 01 <span>Representação conceitual — não é uma análise clínica real.</span></div>
-        </div>
-      </div>
-      <div class="container hero-bottom">
-        <span>UM PROJETO DE CIÊNCIA DE DADOS</span>
-        <span class="hero-bottom-line"></span>
-        <span>01 / 04 — DATASET EM CONSTRUÇÃO</span>
-      </div>
-    </section>
-
-    <section class="metrics-section">
-      <div class="container metrics-grid">
-        <div class="metric-intro"><span class="section-kicker">EM NÚMEROS</span><h2>Construindo a<br>base de dados.</h2></div>
-        <div class="metric"><strong data-count="238">238</strong><span>imagens organizadas</span></div>
-        <div class="metric"><strong data-count="4">4</strong><span>classes em estudo</span></div>
-        <div class="metric"><strong data-count="400">400</strong><span>imagens na meta inicial</span></div>
-      </div>
-      <div class="container metrics-disclaimer">Números referentes ao estágio atual de organização do dataset. A coleta e a curadoria continuam.</div>
-    </section>
-
-    <section class="section content-section" id="projeto">
-      <div class="container two-column">
+  <main id="conteudo">
+    <section class="heroi">
+      <div class="recipiente grade">
         <div>
-          <span class="section-kicker">01 — SOBRE O PROJETO</span>
-          <h2 class="section-title">Transformar imagens em <span class="gradient-text">informação.</span></h2>
+          <h1>Visão computacional para estudar lesões de pele de zoonoses e doenças infecciosas</h1>
+          <p class="lead">O ZooScan recebe a foto de uma lesão, confere se o arquivo é uma imagem válida e a envia a um modelo de análise. A ideia é explorar como a inteligência artificial pode apoiar a investigação inicial e a vigilância em saúde pública.</p>
+          <p>Ele não faz diagnóstico. Quando o modelo não está disponível, a plataforma diz isso e não mostra nenhum resultado.</p>
+          <div class="acoes">
+            <a class="btn" href="analise.html">Enviar uma imagem</a>
+            <a class="btn btn-sec" href="metodologia.html">Ver como funciona</a>
+          </div>
         </div>
-        <div class="section-body">
-          <p>O ZooScan tem como objetivo desenvolver uma ferramenta baseada em inteligência artificial capaz de analisar imagens de lesões cutâneas enviadas por usuários e auxiliar na identificação de padrões associados a zoonoses dermatológicas.</p>
-          <p>O desenvolvimento envolve construção e curadoria do dataset, preparação das imagens, análise exploratória e experimentação com modelos de visão computacional. A proposta é investigar como esses modelos podem apoiar a triagem e a identificação de padrões visuais, com transparência sobre limitações e necessidade de validação.</p>
-          <div class="callout"><span class="callout-mark">✳</span><p><strong>Escopo experimental</strong><br>O ZooScan está em desenvolvimento como projeto experimental e de portfólio. A proposta futura é oferecer apoio à identificação de padrões em imagens, não substituir avaliação profissional. O sistema ainda não possui validação clínica e não deve ser utilizado para decisões diagnósticas.</p></div>
+        <a class="moldura" href="analise.html" aria-label="Abrir a página de análise de imagem">
+          <span class="moldura-area"><span class="vazio">Quadro de análise vazio</span></span>
+          <span class="moldura-legenda">A imagem enviada aparece aqui, dentro da fita métrica.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="problema">
+      <div class="recipiente grade">
+        <h2 id="problema">O problema</h2>
+        <div>
+          <p>Várias doenças infecciosas e zoonoses causam lesões na pele, e lesões de doenças diferentes podem se parecer. A investigação inicial e a vigilância dependem de reconhecer esses padrões a tempo, o que é difícil onde há poucos especialistas por perto.</p>
+          <p>O ZooScan testa se a visão computacional consegue ajudar nesse reconhecimento visual. É um experimento: o objetivo é aprender o que funciona e deixar claros os limites.</p>
+          <h3>Doenças exploradas até agora</h3>
+          <dl class="definicoes">
+            <div><dt>Mpox (monkeypox)</dt><dd>Doença viral que provoca lesões na pele.</dd></div>
+            <div><dt>Esporotricose</dt><dd>Micose que pode ser transmitida por gatos infectados e provoca lesões na pele.</dd></div>
+            <div><dt>Leishmaniose cutânea</dt><dd>Doença parasitária transmitida por flebotomíneos, com úlceras na pele.</dd></div>
+          </dl>
+          <p class="pequeno">As classes do conjunto de imagens podem mudar. A lista atual, com a quantidade real de imagens, está na página <a href="dataset.html">Dataset</a>.</p>
         </div>
       </div>
     </section>
 
-    <section class="section dataset-section" id="dataset">
-      <div class="container">
-        <div class="section-heading">
-          <div><span class="section-kicker">02 — DATASET</span><h2 class="section-title">Quatro classes.<br><span class="gradient-text">Uma base em evolução.</span></h2></div>
-          <p class="section-aside">A primeira versão experimental tem como meta reunir 100 imagens por classe. A coleta das classes com menor volume segue em andamento.</p>
-        </div>
-        <div class="dataset-summary">
-          <div class="summary-label"><span>PROGRESSO DA META INICIAL</span><strong>238 <small>/ 400 imagens</small></strong></div>
-          <div class="progress-track"><span style="width:59.5%"></span></div>
-          <div class="progress-foot"><span>59,5% da meta</span><span>Coleta em andamento</span></div>
-        </div>
-        <div class="class-grid">
-          <article class="class-card">
-            <div class="class-top"><span class="class-index">01</span><span class="status status-complete">Meta atingida</span></div>
-            <div class="class-symbol symbol-m">M</div><h3>Monkeypox</h3>
-            <div class="class-count"><strong>100</strong><span>/ 100 imagens</span></div>
-            <div class="small-progress"><span style="width:100%"></span></div>
-          </article>
-          <article class="class-card">
-            <div class="class-top"><span class="class-index">02</span><span class="status status-complete">Meta atingida</span></div>
-            <div class="class-symbol symbol-h">H</div><h3>Healthy</h3>
-            <div class="class-count"><strong>100</strong><span>/ 100 imagens</span></div>
-            <div class="small-progress"><span style="width:100%"></span></div>
-          </article>
-          <article class="class-card">
-            <div class="class-top"><span class="class-index">03</span><span class="status status-progress">Coleta em andamento</span></div>
-            <div class="class-symbol symbol-e">E</div><h3>Esporotricose</h3>
-            <div class="class-count"><strong>23</strong><span>/ 100 imagens</span></div>
-            <div class="small-progress"><span style="width:23%"></span></div>
-          </article>
-          <article class="class-card">
-            <div class="class-top"><span class="class-index">04</span><span class="status status-progress">Coleta em andamento</span></div>
-            <div class="class-symbol symbol-l">L</div><h3>Leishmaniose cutânea</h3>
-            <div class="class-count"><strong>15</strong><span>/ 100 imagens</span></div>
-            <div class="small-progress"><span style="width:15%"></span></div>
-          </article>
-        </div>
-        <p class="dataset-footnote"><span>ⓘ</span> “Others” é mantida como coleção auxiliar e não integra as quatro classes da meta inicial. Os quantitativos serão atualizados conforme a curadoria avançar.</p>
+    <section class="secao" aria-labelledby="como">
+      <div class="recipiente grade">
+        <h2 id="como">Como funciona</h2>
+        <ol class="etapas">
+          <li><div><h3>Envio</h3><p>Você escolhe uma imagem JPG, PNG ou WEBP de até 5 MB.</p></div></li>
+          <li><div><h3>Validação</h3><p>A plataforma confere o tipo real do arquivo, o tamanho e as dimensões, e guarda a imagem com um nome aleatório em um local protegido.</p></div></li>
+          <li><div><h3>Análise</h3><p>A imagem segue por conexão segura para um serviço de análise em Python, quando ele está disponível.</p></div></li>
+          <li><div><h3>Resultado</h3><p>A plataforma mostra o que o modelo devolveu, sempre com o aviso de uso experimental. Se o serviço estiver fora do ar, ela informa isso e não gera resultado.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <section class="section methodology-section" id="metodologia">
-      <div class="container">
-        <span class="section-kicker">03 — METODOLOGIA</span>
-        <div class="section-heading">
-          <h2 class="section-title">Do dado bruto<br>à <span class="gradient-text">experimentação.</span></h2>
-          <p class="section-aside">Um fluxo de trabalho incremental, com atenção à qualidade dos dados e à documentação das decisões.</p>
+    <section class="secao" aria-labelledby="limites">
+      <div class="recipiente grade">
+        <h2 id="limites">Limites que você precisa conhecer</h2>
+        <div>
+          <ul>
+            <li>O ZooScan não é uma ferramenta de diagnóstico médico ou veterinário e não foi validado clinicamente.</li>
+            <li>Uma pontuação do modelo não é a chance de uma pessoa ter a doença.</li>
+            <li>O conjunto de imagens é pequeno e pode ser desbalanceado entre as classes. Os números reais estão na página Dataset.</li>
+            <li>Uma lesão suspeita deve ser avaliada por um profissional de saúde, com exame laboratorial quando indicado.</li>
+            <li>Para esta demonstração, use apenas imagens fictícias ou de uso autorizado, sem identificar pessoas.</li>
+          </ul>
+          <a class="btn" href="analise.html">Experimentar com uma imagem</a>
         </div>
-        <div class="method-list">
-          <article class="method-item"><span class="method-number">01</span><div><h3>Coleta de imagens</h3><p>Pesquisa e reunião de imagens de fontes disponíveis, respeitando a origem e as condições de uso.</p></div><span class="method-state">EM ANDAMENTO</span></article>
-          <article class="method-item"><span class="method-number">02</span><div><h3>Organização e curadoria</h3><p>Separação por classes, identificação de duplicatas e construção de manifestos para rastrear os arquivos.</p></div><span class="method-state">EM ANDAMENTO</span></article>
-          <article class="method-item"><span class="method-number">03</span><div><h3>Preparação dos dados</h3><p>Planejamento de padronização, pré-processamento e preparação das imagens para experimentos.</p></div><span class="method-state method-planned">PRÓXIMA ETAPA</span></article>
-          <article class="method-item"><span class="method-number">04</span><div><h3>Treinamento e avaliação</h3><p>Desenvolvimento de modelos experimentais e avaliação com métricas adequadas, após a conclusão da base.</p></div><span class="method-state method-planned">PLANEJADO</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section tech-section" id="tecnologias">
-      <div class="container tech-grid">
-        <div><span class="section-kicker">04 — FERRAMENTAS</span><h2 class="section-title">Tecnologia a serviço<br>da <span class="gradient-text">investigação.</span></h2><p class="section-body-text">Ferramentas utilizadas na construção e documentação do projeto. A stack de modelagem será definida durante a evolução dos experimentos.</p></div>
-        <div class="tech-cloud">
-          <div class="tech-chip"><span>Py</span><div><strong>Python</strong><small>Automação e análise</small></div></div>
-          <div class="tech-chip"><span>▦</span><div><strong>Pandas</strong><small>Organização de dados</small></div></div>
-          <div class="tech-chip"><span>⌘</span><div><strong>Git & GitHub</strong><small>Versionamento</small></div></div>
-          <div class="tech-chip"><span>▧</span><div><strong>Computer Vision</strong><small>Área de investigação</small></div></div>
-          <div class="tech-chip"><span>〈〉</span><div><strong>HTML · CSS · JS</strong><small>Apresentação do projeto</small></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing-section" id="contato">
-      <div class="container closing-inner">
-        <span class="section-kicker">05 — ACOMPANHE A EVOLUÇÃO</span>
-        <h2>Um projeto em construção.<br><span class="gradient-text">Conhecimento em movimento.</span></h2>
-        <p>O ZooScan continua evoluindo a cada etapa de coleta, organização e experimentação, com o objetivo de investigar o uso responsável da IA como apoio à identificação de zoonoses cutâneas.</p>
-        <a class="button button-primary" href="#inicio">Voltar ao início <span>↑</span></a>
-        <div class="closing-orb"></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Zoo<span class="brand-accent">Scan</span></span></a>
-      <p>Projeto experimental de Ciência de Dados e Visão Computacional.</p>
-      <span>© <span id="year"></span> ZooScan · Desenvolvido para fins educacionais.</span>
+  <footer class="rodape">
+    <div class="recipiente">
+      <p>ZooScan, projeto do 1º Hackathon Tech Girls. Tema: saúde pública.</p>
+      <p>Este site usa dados fictícios. Imagens enviadas ficam guardadas por até 24 horas e depois são apagadas.</p>
     </div>
   </footer>
-  <script src="js/script.js"></script>
 </body>
 </html>

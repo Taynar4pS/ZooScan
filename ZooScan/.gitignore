@@ -1,0 +1,19 @@
+# Segredos e configuracao real (nunca vao para o GitHub)
+config.php
+config.local.php
+*.local.php
+.env
+.env.*
+
+# Imagens enviadas por usuarios e caches
+zooscan_storage/
+storage/
+
+# Logs e arquivos do sistema
+*.log
+error_log
+.DS_Store
+Thumbs.db
+.idea/
+.venv/
+__pycache__/
