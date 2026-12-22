@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZooScan: visão computacional para lesões de pele de zoonoses</title>
+  <title>ZooScan: visão computacional para lesões de pele</title>
   <meta name="description" content="Projeto experimental do 1º Hackathon Tech Girls: análise de imagens de lesões de pele de doenças infecciosas e zoonoses com visão computacional. Não é uma ferramenta de diagnóstico.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E4B44'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23F0C020' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/zooscan.css">
@@ -58,15 +59,40 @@
       <div class="recipiente grade">
         <h2 id="problema">O problema</h2>
         <div>
-          <p>Várias doenças infecciosas e zoonoses causam lesões na pele, e lesões de doenças diferentes podem se parecer. A investigação inicial e a vigilância dependem de reconhecer esses padrões a tempo, o que é difícil onde há poucos especialistas por perto.</p>
+          <p>Várias doenças infecciosas e zoonoses podem causar manifestações na pele, e lesões de doenças diferentes podem apresentar semelhanças visuais. A investigação inicial e a vigilância dependem de reconhecer esses padrões, o que pode ser difícil em locais com acesso limitado a especialistas.</p>
           <p>O ZooScan testa se a visão computacional consegue ajudar nesse reconhecimento visual. É um experimento: o objetivo é aprender o que funciona e deixar claros os limites.</p>
-          <h3>Doenças exploradas até agora</h3>
+
+          <h3>Classes exploradas pelo modelo</h3>
+          <p>O modelo experimental foi treinado com seis categorias de imagens:</p>
+
           <dl class="definicoes">
-            <div><dt>Mpox (monkeypox)</dt><dd>Doença viral que provoca lesões na pele.</dd></div>
-            <div><dt>Esporotricose</dt><dd>Micose que pode ser transmitida por gatos infectados e provoca lesões na pele.</dd></div>
-            <div><dt>Leishmaniose cutânea</dt><dd>Doença parasitária transmitida por flebotomíneos, com úlceras na pele.</dd></div>
+            <div>
+              <dt>Varicela (Chickenpox)</dt>
+              <dd>Doença infecciosa viral que pode provocar lesões cutâneas em diferentes estágios de evolução.</dd>
+            </div>
+            <div>
+              <dt>Varíola bovina (Cowpox)</dt>
+              <dd>Infecção viral zoonótica associada a lesões cutâneas e causada por vírus do gênero <i>Orthopoxvirus</i>.</dd>
+            </div>
+            <div>
+              <dt>Pele sem lesões (Healthy)</dt>
+              <dd>Categoria de referência utilizada para imagens sem as manifestações cutâneas investigadas.</dd>
+            </div>
+            <div>
+              <dt>Doença mão-pé-boca (HFMD)</dt>
+              <dd>Infecção viral que pode provocar lesões na boca, nas mãos e nos pés.</dd>
+            </div>
+            <div>
+              <dt>Sarampo (Measles)</dt>
+              <dd>Doença infecciosa viral que pode provocar erupções cutâneas, geralmente acompanhadas de outros sinais sistêmicos.</dd>
+            </div>
+            <div>
+              <dt>Mpox (Monkeypox)</dt>
+              <dd>Doença viral zoonótica que pode provocar lesões cutâneas e possui relevância para a vigilância em saúde pública.</dd>
+            </div>
           </dl>
-          <p class="pequeno">As classes do conjunto de imagens podem mudar. A lista atual, com a quantidade real de imagens, está na página <a href="dataset.html">Dataset</a>.</p>
+
+          <p class="pequeno">Essas categorias correspondem às classes do modelo experimental atual. Sua presença não significa que o sistema esteja validado para identificar essas doenças em situações reais. A composição e a quantidade de imagens podem ser consultadas na página <a href="dataset.html">Dataset</a>.</p>
         </div>
       </div>
     </section>
@@ -102,7 +128,7 @@
 
   <footer class="rodape">
     <div class="recipiente">
-      <p>ZooScan, projeto do 1º Hackathon Tech Girls. Tema: saúde pública.</p>
+      <p>ZooScan, projeto de Taynara Santos para o 1º Hackathon Tech Girls. Tema: saúde pública.</p>
       <p>Este site usa dados fictícios. Imagens enviadas ficam guardadas por até 24 horas e depois são apagadas.</p>
     </div>
   </footer>

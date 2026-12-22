@@ -13,13 +13,13 @@
 return [
     // Endereco do servico Python (sem barra no final). Vazio = "analise indisponivel".
     // Exemplo: 'https://api.exemplo.com'
-    'analysis_api_url' => '',
+    'analysis_api_url' => 'http://127.0.0.1:8000',,
 
     // Chave secreta combinada com a frente de IA (cabecalho X-API-Key). Use 32 caracteres ou mais.
-    'analysis_api_key' => '',
+    'analysis_api_key' => 'ZooScan_Teste_2026_Chave_32Caracteres!',,
 
     // Onde as imagens ficam guardadas. Vazio = pasta "zooscan_storage" ao lado de public_html.
-    'storage_path' => '',
+    'storage_path' => __DIR__ . '/../../data/uploads',
 
     'max_upload_bytes' => 5 * 1024 * 1024, // 5 MB
     'retencao_horas' => 24,                // imagens sao apagadas depois deste prazo

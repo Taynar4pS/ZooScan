@@ -1,387 +1,1 @@
-
-from pathlib import Path
-
-import pandas as pd
-import torch
-import torch.nn as nn
-
-from sklearn.metrics import accuracy_score, f1_score
-
-from dataset import build_dataloaders
-from model import build_model, get_device, CLASS_NAMES
-
-
-# ============================================================
-# CONFIGURAÇÕES
-# ============================================================
-
-EXPERIMENT = "exp2"
-FOLD = "fold1"
-
-BATCH_SIZE = 8
-IMAGE_SIZE = 224
-
-NUM_EPOCHS = 10
-LEARNING_RATE = 0.001
-WEIGHT_DECAY = 0.001
-PATIENCE = 4
-
-CHECKPOINT_DIR = Path("checkpoints")
-RESULTS_DIR = Path("results")
-
-CHECKPOINT_PATH = (
-    CHECKPOINT_DIR /
-    f"resnet18_{FOLD}_{EXPERIMENT}_best.pth"
-)
-
-HISTORY_PATH = (
-    RESULTS_DIR /
-    f"historico_{FOLD}_{EXPERIMENT}.csv"
-)
-
-
-# ============================================================
-# PREPARAÇÃO
-# ============================================================
-
-def prepare_directories():
-    CHECKPOINT_DIR.mkdir(exist_ok=True)
-    RESULTS_DIR.mkdir(exist_ok=True)
-
-
-def calculate_metrics(labels, predictions):
-    accuracy = accuracy_score(labels, predictions)
-
-    f1_macro = f1_score(
-        labels,
-        predictions,
-        average="macro",
-        zero_division=0
-    )
-
-    return accuracy, f1_macro
-
-
-# ============================================================
-# TREINAMENTO
-# ============================================================
-
-def train_one_epoch(model, loader, criterion, optimizer, device):
-
-    model.train()
-
-    # Mantém o backbone congelado também em relação
-    # às estatísticas internas das camadas BatchNorm.
-    for name, module in model.named_children():
-        if name != "fc":
-            module.eval()
-
-    total_loss = 0.0
-    all_labels = []
-    all_predictions = []
-
-    for images, labels in loader:
-
-        images = images.to(device)
-        labels = labels.to(device)
-
-        optimizer.zero_grad()
-
-        outputs = model(images)
-        loss = criterion(outputs, labels)
-
-        loss.backward()
-        optimizer.step()
-
-        batch_size = labels.size(0)
-        total_loss += loss.item() * batch_size
-
-        predictions = torch.argmax(outputs, dim=1)
-
-        all_labels.extend(labels.cpu().tolist())
-        all_predictions.extend(predictions.cpu().tolist())
-
-    average_loss = total_loss / len(loader.dataset)
-
-    accuracy, f1_macro = calculate_metrics(
-        all_labels,
-        all_predictions
-    )
-
-    return average_loss, accuracy, f1_macro
-
-
-# ============================================================
-# VALIDAÇÃO
-# ============================================================
-
-def validate(model, loader, criterion, device):
-
-    model.eval()
-
-    total_loss = 0.0
-    all_labels = []
-    all_predictions = []
-
-    with torch.no_grad():
-
-        for images, labels in loader:
-
-            images = images.to(device)
-            labels = labels.to(device)
-
-            outputs = model(images)
-            loss = criterion(outputs, labels)
-
-            batch_size = labels.size(0)
-            total_loss += loss.item() * batch_size
-
-            predictions = torch.argmax(outputs, dim=1)
-
-            all_labels.extend(labels.cpu().tolist())
-            all_predictions.extend(predictions.cpu().tolist())
-
-    average_loss = total_loss / len(loader.dataset)
-
-    accuracy, f1_macro = calculate_metrics(
-        all_labels,
-        all_predictions
-    )
-
-    return average_loss, accuracy, f1_macro
-
-
-# ============================================================
-# SALVAMENTO DO HISTÓRICO
-# ============================================================
-
-def save_history(history):
-
-    dataframe = pd.DataFrame(history)
-
-    dataframe.to_csv(
-        HISTORY_PATH,
-        index=False,
-        encoding="utf-8-sig"
-    )
-
-
-# ============================================================
-# EXECUÇÃO PRINCIPAL
-# ============================================================
-
-def main():
-
-    print("=" * 60)
-    print("TREINAMENTO ZOOSCAN - EXPERIMENTO 2")
-    print("=" * 60)
-
-    prepare_directories()
-
-    device = get_device()
-
-    print(f"\nDispositivo: {device}")
-    print(f"Experimento: {EXPERIMENT}")
-    print(f"Fold: {FOLD}")
-    print(f"Épocas máximas: {NUM_EPOCHS}")
-    print(f"Learning rate: {LEARNING_RATE}")
-    print("Backbone congelado: SIM")
-
-    # --------------------------------------------------------
-    # DATASETS
-    # --------------------------------------------------------
-
-    print("\nCarregando datasets...")
-
-    train_loader, valid_loader, test_loader = build_dataloaders(
-        fold=FOLD,
-        batch_size=BATCH_SIZE,
-        image_size=IMAGE_SIZE,
-        num_workers=0
-    )
-
-    print("\nDatasets carregados.")
-    print(f"Treino: {len(train_loader.dataset)}")
-    print(f"Validação: {len(valid_loader.dataset)}")
-
-    # --------------------------------------------------------
-    # MODELO
-    # --------------------------------------------------------
-
-    print("\nCarregando ResNet18...")
-
-    model = build_model(
-        num_classes=len(CLASS_NAMES),
-        pretrained=True,
-        freeze_backbone=True
-    )
-
-    model = model.to(device)
-
-    trainable_parameters = sum(
-        parameter.numel()
-        for parameter in model.parameters()
-        if parameter.requires_grad
-    )
-
-    total_parameters = sum(
-        parameter.numel()
-        for parameter in model.parameters()
-    )
-
-    print(f"Parâmetros totais: {total_parameters:,}")
-    print(f"Parâmetros treináveis: {trainable_parameters:,}")
-
-    # --------------------------------------------------------
-    # OTIMIZADOR
-    # --------------------------------------------------------
-
-    criterion = nn.CrossEntropyLoss()
-
-    optimizer = torch.optim.AdamW(
-        filter(lambda p: p.requires_grad, model.parameters()),
-        lr=LEARNING_RATE,
-        weight_decay=WEIGHT_DECAY
-    )
-
-    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-        optimizer,
-        mode="min",
-        factor=0.5,
-        patience=2
-    )
-
-    # --------------------------------------------------------
-    # CONTROLE DO TREINAMENTO
-    # --------------------------------------------------------
-
-    history = []
-
-    best_valid_loss = float("inf")
-    epochs_without_improvement = 0
-
-    # --------------------------------------------------------
-    # ÉPOCAS
-    # --------------------------------------------------------
-
-    for epoch in range(1, NUM_EPOCHS + 1):
-
-        print("\n" + "=" * 60)
-        print(f"ÉPOCA {epoch}/{NUM_EPOCHS}")
-        print("=" * 60)
-
-        train_loss, train_accuracy, train_f1 = train_one_epoch(
-            model,
-            train_loader,
-            criterion,
-            optimizer,
-            device
-        )
-
-        valid_loss, valid_accuracy, valid_f1 = validate(
-            model,
-            valid_loader,
-            criterion,
-            device
-        )
-
-        scheduler.step(valid_loss)
-
-        current_lr = optimizer.param_groups[0]["lr"]
-
-        print("\nRESULTADOS")
-
-        print(
-            f"Train Loss: {train_loss:.4f} | "
-            f"Train Accuracy: {train_accuracy:.4f} | "
-            f"Train F1-macro: {train_f1:.4f}"
-        )
-
-        print(
-            f"Valid Loss: {valid_loss:.4f} | "
-            f"Valid Accuracy: {valid_accuracy:.4f} | "
-            f"Valid F1-macro: {valid_f1:.4f}"
-        )
-
-        print(f"Learning Rate: {current_lr:.8f}")
-
-        history.append({
-            "experiment": EXPERIMENT,
-            "fold": FOLD,
-            "epoch": epoch,
-            "train_loss": train_loss,
-            "train_accuracy": train_accuracy,
-            "train_f1_macro": train_f1,
-            "valid_loss": valid_loss,
-            "valid_accuracy": valid_accuracy,
-            "valid_f1_macro": valid_f1,
-            "learning_rate": current_lr
-        })
-
-        save_history(history)
-
-        # ----------------------------------------------------
-        # MELHOR CHECKPOINT
-        # ----------------------------------------------------
-
-        if valid_loss < best_valid_loss:
-
-            best_valid_loss = valid_loss
-            epochs_without_improvement = 0
-
-            torch.save(
-                {
-                    "experiment": EXPERIMENT,
-                    "epoch": epoch,
-                    "fold": FOLD,
-                    "model_name": "ResNet18",
-                    "class_names": CLASS_NAMES,
-                    "model_state_dict": model.state_dict(),
-                    "optimizer_state_dict": optimizer.state_dict(),
-                    "valid_loss": valid_loss,
-                    "valid_accuracy": valid_accuracy,
-                    "valid_f1_macro": valid_f1,
-                    "freeze_backbone": True
-                },
-                CHECKPOINT_PATH
-            )
-
-            print("\nMelhor checkpoint atualizado!")
-
-        else:
-
-            epochs_without_improvement += 1
-
-            print(
-                "\nSem melhora na validação: "
-                f"{epochs_without_improvement}/{PATIENCE}"
-            )
-
-        # ----------------------------------------------------
-        # EARLY STOPPING
-        # ----------------------------------------------------
-
-        if epochs_without_improvement >= PATIENCE:
-
-            print("\nEarly stopping acionado.")
-            break
-
-    # --------------------------------------------------------
-    # FINALIZAÇÃO
-    # --------------------------------------------------------
-
-    print("\n" + "=" * 60)
-    print("TREINAMENTO EXPERIMENTO 2 FINALIZADO")
-    print("=" * 60)
-
-    print(f"Melhor Validation Loss: {best_valid_loss:.4f}")
-    print(f"Checkpoint: {CHECKPOINT_PATH}")
-    print(f"Histórico: {HISTORY_PATH}")
-
-    print("\nO conjunto de teste não foi utilizado no treinamento.")
-
-    print("\nPróximo passo: analisar os resultados de validação.")
-
-
-if __name__ == "__main__":
-    main()
+from collections import Counterfrom pathlib import Pathimport pandas as pdimport torchimport torch.nn as nnfrom sklearn.metrics import (    accuracy_score,    classification_report,    confusion_matrix,    f1_score,)from dataset import build_dataloadersfrom model import build_model, get_device, CLASS_NAMES# ============================================================# CONFIGURAÇÕES - EXPERIMENTO 3 (FINE-TUNING PARCIAL)# ============================================================# Mudança em relação ao exp2: em vez de treinar só a camada final# (fc) com o resto congelado, também treinamos o último bloco da# ResNet18 (layer4), com learning rate menor que o da fc.ROOT_DIR = Path(__file__).resolve().parentEXPERIMENT = "exp3"FOLD = "fold1"BATCH_SIZE = 8IMAGE_SIZE = 224NUM_EPOCHS = 15LR_HEAD = 0.001        # camada final (fc)LR_BACKBONE = 0.0001   # layer4 (já pré-treinada, ajuste fino)WEIGHT_DECAY = 0.001PATIENCE = 5# Blocos da ResNet18 que serão treinados além da fc.TRAINABLE_BACKBONE_LAYERS = ["layer4"]CHECKPOINT_DIR = ROOT_DIR / "checkpoints"RESULTS_DIR = ROOT_DIR / "results"CHECKPOINT_PATH = (    CHECKPOINT_DIR /    f"resnet18_{FOLD}_{EXPERIMENT}_best.pth")HISTORY_PATH = (    RESULTS_DIR /    f"historico_{FOLD}_{EXPERIMENT}.csv")# ============================================================# PREPARAÇÃO# ============================================================def prepare_directories():    CHECKPOINT_DIR.mkdir(exist_ok=True)    RESULTS_DIR.mkdir(exist_ok=True)def calculate_metrics(labels, predictions):    accuracy = accuracy_score(labels, predictions)    f1_macro = f1_score(        labels,        predictions,        average="macro",        zero_division=0    )    return accuracy, f1_macrodef unfreeze_layers(model, layer_names):    """Libera o treinamento dos blocos indicados (ex.: layer4)."""    for layer_name in layer_names:        for parameter in getattr(model, layer_name).parameters():            parameter.requires_grad = Truedef print_class_distribution(title, dataset):    """Mostra quantas imagens existem por classe."""    counts = Counter(label for _, label in dataset.records)    print(f"\n{title}: {len(dataset)} imagens")    for index, class_name in enumerate(CLASS_NAMES):        print(f"  {class_name}: {counts.get(index, 0)}")# ============================================================# TREINAMENTO# ============================================================def train_one_epoch(model, loader, criterion, optimizer, device):    model.train()    # Partes congeladas ficam em modo eval para que as estatísticas    # do BatchNorm delas não mudem. Só layer4 e fc ficam em treino.    active_modules = set(TRAINABLE_BACKBONE_LAYERS) | {"fc"}    for name, module in model.named_children():        if name not in active_modules:            module.eval()    total_loss = 0.0    all_labels = []    all_predictions = []    for images, labels in loader:        images = images.to(device)        labels = labels.to(device)        optimizer.zero_grad()        outputs = model(images)        loss = criterion(outputs, labels)        loss.backward()        optimizer.step()        batch_size = labels.size(0)        total_loss += loss.item() * batch_size        predictions = torch.argmax(outputs, dim=1)        all_labels.extend(labels.cpu().tolist())        all_predictions.extend(predictions.cpu().tolist())    average_loss = total_loss / len(loader.dataset)    accuracy, f1_macro = calculate_metrics(        all_labels,        all_predictions    )    return average_loss, accuracy, f1_macro# ============================================================# VALIDAÇÃO# ============================================================def validate(model, loader, criterion, device):    model.eval()    total_loss = 0.0    all_labels = []    all_predictions = []    with torch.no_grad():        for images, labels in loader:            images = images.to(device)            labels = labels.to(device)            outputs = model(images)            loss = criterion(outputs, labels)            batch_size = labels.size(0)            total_loss += loss.item() * batch_size            predictions = torch.argmax(outputs, dim=1)            all_labels.extend(labels.cpu().tolist())            all_predictions.extend(predictions.cpu().tolist())    average_loss = total_loss / len(loader.dataset)    accuracy, f1_macro = calculate_metrics(        all_labels,        all_predictions    )    return (        average_loss,        accuracy,        f1_macro,        all_labels,        all_predictions    )# ============================================================# SALVAMENTO DO HISTÓRICO# ============================================================def save_history(history):    dataframe = pd.DataFrame(history)    dataframe.to_csv(        HISTORY_PATH,        index=False,        encoding="utf-8-sig"    )# ============================================================# EXECUÇÃO PRINCIPAL# ============================================================def main():    print("=" * 60)    print("TREINAMENTO ZOOSCAN - EXPERIMENTO 3 (FINE-TUNING PARCIAL)")    print("=" * 60)    prepare_directories()    device = get_device()    print(f"\nDispositivo: {device}")    print(f"Experimento: {EXPERIMENT}")    print(f"Fold: {FOLD}")    print(f"Épocas máximas: {NUM_EPOCHS}")    print(f"LR da fc: {LR_HEAD} | LR do backbone: {LR_BACKBONE}")    print(f"Blocos treinados além da fc: {TRAINABLE_BACKBONE_LAYERS}")    # --------------------------------------------------------    # DATASETS    # --------------------------------------------------------    print("\nCarregando datasets...")    train_loader, valid_loader, test_loader = build_dataloaders(        fold=FOLD,        batch_size=BATCH_SIZE,        image_size=IMAGE_SIZE,        num_workers=0    )    print_class_distribution("TREINO", train_loader.dataset)    print_class_distribution("VALIDAÇÃO", valid_loader.dataset)    print_class_distribution("TESTE", test_loader.dataset)    # --------------------------------------------------------    # MODELO    # --------------------------------------------------------    print("\nCarregando ResNet18...")    model = build_model(        num_classes=len(CLASS_NAMES),        pretrained=True,        freeze_backbone=True    )    unfreeze_layers(model, TRAINABLE_BACKBONE_LAYERS)    model = model.to(device)    trainable_parameters = sum(        parameter.numel()        for parameter in model.parameters()        if parameter.requires_grad    )    total_parameters = sum(        parameter.numel()        for parameter in model.parameters()    )    print(f"Parâmetros totais: {total_parameters:,}")    print(f"Parâmetros treináveis: {trainable_parameters:,}")    # --------------------------------------------------------    # OTIMIZADOR (um learning rate para cada parte do modelo)    # --------------------------------------------------------    criterion = nn.CrossEntropyLoss()    backbone_params = [        parameter        for name, parameter in model.named_parameters()        if parameter.requires_grad and not name.startswith("fc.")    ]    head_params = [        parameter        for name, parameter in model.named_parameters()        if name.startswith("fc.")    ]    optimizer = torch.optim.AdamW(        [            {"params": backbone_params, "lr": LR_BACKBONE},            {"params": head_params, "lr": LR_HEAD},        ],        weight_decay=WEIGHT_DECAY    )    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(        optimizer,        mode="min",        factor=0.5,        patience=2    )    # --------------------------------------------------------    # CONTROLE DO TREINAMENTO    # --------------------------------------------------------    history = []    best_valid_loss = float("inf")    epochs_without_improvement = 0    # --------------------------------------------------------    # ÉPOCAS    # --------------------------------------------------------    for epoch in range(1, NUM_EPOCHS + 1):        print("\n" + "=" * 60)        print(f"ÉPOCA {epoch}/{NUM_EPOCHS}")        print("=" * 60)        train_loss, train_accuracy, train_f1 = train_one_epoch(            model,            train_loader,            criterion,            optimizer,            device        )        valid_loss, valid_accuracy, valid_f1, _, _ = validate(            model,            valid_loader,            criterion,            device        )        scheduler.step(valid_loss)        lr_backbone = optimizer.param_groups[0]["lr"]        lr_head = optimizer.param_groups[1]["lr"]        print("\nRESULTADOS")        print(            f"Train Loss: {train_loss:.4f} | "            f"Train Accuracy: {train_accuracy:.4f} | "            f"Train F1-macro: {train_f1:.4f}"        )        print(            f"Valid Loss: {valid_loss:.4f} | "            f"Valid Accuracy: {valid_accuracy:.4f} | "            f"Valid F1-macro: {valid_f1:.4f}"        )        print(            f"Learning Rate backbone: {lr_backbone:.8f} | "            f"fc: {lr_head:.8f}"        )        history.append({            "experiment": EXPERIMENT,            "fold": FOLD,            "epoch": epoch,            "train_loss": train_loss,            "train_accuracy": train_accuracy,            "train_f1_macro": train_f1,            "valid_loss": valid_loss,            "valid_accuracy": valid_accuracy,            "valid_f1_macro": valid_f1,            "lr_backbone": lr_backbone,            "lr_head": lr_head        })        save_history(history)        # ----------------------------------------------------        # MELHOR CHECKPOINT        # ----------------------------------------------------        if valid_loss < best_valid_loss:            best_valid_loss = valid_loss            epochs_without_improvement = 0            torch.save(                {                    "experiment": EXPERIMENT,                    "epoch": epoch,                    "fold": FOLD,                    "model_name": "ResNet18",                    "class_names": CLASS_NAMES,                    "model_state_dict": model.state_dict(),                    "optimizer_state_dict": optimizer.state_dict(),                    "valid_loss": valid_loss,                    "valid_accuracy": valid_accuracy,                    "valid_f1_macro": valid_f1,                    "freeze_backbone": False,                    "trainable_backbone_layers": TRAINABLE_BACKBONE_LAYERS                },                CHECKPOINT_PATH            )            print("\nMelhor checkpoint atualizado!")        else:            epochs_without_improvement += 1            print(                "\nSem melhora na validação: "                f"{epochs_without_improvement}/{PATIENCE}"            )        # ----------------------------------------------------        # EARLY STOPPING        # ----------------------------------------------------        if epochs_without_improvement >= PATIENCE:            print("\nEarly stopping acionado.")            break    # --------------------------------------------------------    # DIAGNÓSTICO FINAL (melhor checkpoint, conjunto de VALIDAÇÃO)    # --------------------------------------------------------    print("\n" + "=" * 60)    print("DIAGNÓSTICO FINAL - MELHOR CHECKPOINT (VALIDAÇÃO)")    print("=" * 60)    checkpoint = torch.load(        CHECKPOINT_PATH,        map_location=device,        weights_only=True    )    model.load_state_dict(checkpoint["model_state_dict"])    best_epoch = checkpoint["epoch"]    best_row = history[best_epoch - 1]    print(f"\nMelhor época: {best_epoch}")    print(f"Train Accuracy nessa época: {best_row['train_accuracy']:.4f}")    print(f"Valid Accuracy nessa época: {best_row['valid_accuracy']:.4f}")    gap = best_row["train_accuracy"] - best_row["valid_accuracy"]    print(f"Diferença treino - validação: {gap:.4f}")    _, _, _, valid_labels, valid_predictions = validate(        model,        valid_loader,        criterion,        device    )    label_ids = list(range(len(CLASS_NAMES)))    print("\nRELATÓRIO POR CLASSE (VALIDAÇÃO)")    print("-" * 60)    print(        classification_report(            valid_labels,            valid_predictions,            labels=label_ids,            target_names=CLASS_NAMES,            zero_division=0        )    )    print("MATRIZ DE CONFUSÃO (linhas = real, colunas = predito)")    print("-" * 60)    print("Ordem das classes:", CLASS_NAMES)    print(        confusion_matrix(            valid_labels,            valid_predictions,            labels=label_ids        )    )    # --------------------------------------------------------    # FINALIZAÇÃO    # --------------------------------------------------------    print("\n" + "=" * 60)    print("TREINAMENTO EXPERIMENTO 3 FINALIZADO")    print("=" * 60)    print(f"Melhor Validation Loss: {best_valid_loss:.4f}")    print(f"Checkpoint: {CHECKPOINT_PATH}")    print(f"Histórico: {HISTORY_PATH}")    print("\nO conjunto de teste não foi utilizado no treinamento.")    print(        "\nPróximo passo: python evaluate.py --experiment exp3"    )if __name__ == "__main__":    main()

@@ -1,4 +1,3 @@
-
 import argparse
 import json
 import sys
@@ -24,16 +23,19 @@ CHECKPOINT_DIR = ROOT_DIR / "checkpoints"
 
 IMAGE_SIZE = 224
 
+# Experimento usado por padrão na inferência.
+DEFAULT_EXPERIMENT = "exp3"
+
 
 # =========================================================
 # CARREGAR MODELO
 # =========================================================
 
-def load_model(fold, device):
+def load_model(fold, experiment, device):
 
     checkpoint_path = (
         CHECKPOINT_DIR /
-        f"resnet18_{fold}_best.pth"
+        f"resnet18_{fold}_{experiment}_best.pth"
     )
 
     if not checkpoint_path.exists():
@@ -145,6 +147,12 @@ def main():
         help="Fold do modelo treinado"
     )
 
+    parser.add_argument(
+        "--experiment",
+        default=DEFAULT_EXPERIMENT,
+        help="Experimento do modelo (exp2, exp3, ...)"
+    )
+
     args = parser.parse_args()
 
     if args.fold not in {
@@ -158,6 +166,7 @@ def main():
 
     model, checkpoint = load_model(
         args.fold,
+        args.experiment,
         device
     )
 
@@ -174,6 +183,7 @@ def main():
     response = {
         "status": "success",
         "model": "ResNet18",
+        "experiment": args.experiment,
         "fold": args.fold,
         "checkpoint_epoch": checkpoint["epoch"],
         "predicted_class": prediction["predicted_class"],

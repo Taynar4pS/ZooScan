@@ -1,4 +1,4 @@
-
+import argparse
 from pathlib import Path
 
 import torch
@@ -28,32 +28,62 @@ ROOT_DIR = Path(__file__).resolve().parent
 CHECKPOINT_DIR = ROOT_DIR / "checkpoints"
 RESULTS_DIR = ROOT_DIR / "results"
 
-FOLD = "fold1"
-
 BATCH_SIZE = 8
 IMAGE_SIZE = 224
 NUM_WORKERS = 0
 
-CHECKPOINT_PATH = (
-    CHECKPOINT_DIR / f"resnet18_{FOLD}_best.pth"
-)
+
+# =========================================================
+# ARGUMENTOS DA LINHA DE COMANDO
+# =========================================================
+# Exemplos:
+#   python evaluate.py                         (exp3, fold1)
+#   python evaluate.py --experiment exp2       (compara com o exp2)
+#   python evaluate.py --checkpoint checkpoints\resnet18_fold1_best.pth
+
+def parse_args():
+
+    parser = argparse.ArgumentParser(
+        description="Avaliação do ZooScan no conjunto de teste"
+    )
+
+    parser.add_argument(
+        "--experiment",
+        default="exp3",
+        help="Nome do experimento (exp2, exp3, ...)"
+    )
+
+    parser.add_argument(
+        "--fold",
+        default="fold1",
+        help="Fold avaliado (fold1 até fold5)"
+    )
+
+    parser.add_argument(
+        "--checkpoint",
+        default=None,
+        help="Caminho de um checkpoint específico (opcional)"
+    )
+
+    return parser.parse_args()
 
 
 # =========================================================
 # CARREGAR MODELO TREINADO
 # =========================================================
 
-def load_trained_model(device):
+def load_trained_model(checkpoint_path, device):
 
-    if not CHECKPOINT_PATH.exists():
+    if not checkpoint_path.exists():
         raise FileNotFoundError(
-            f"Checkpoint não encontrado: {CHECKPOINT_PATH}"
+            f"Checkpoint não encontrado: {checkpoint_path}"
         )
 
     print("\nCarregando checkpoint...")
+    print(f"Arquivo: {checkpoint_path}")
 
     checkpoint = torch.load(
-        CHECKPOINT_PATH,
+        checkpoint_path,
         map_location=device,
         weights_only=True
     )
@@ -72,8 +102,17 @@ def load_trained_model(device):
     model.eval()
 
     print("Modelo carregado com sucesso!")
-    print(f"Época do melhor modelo: {checkpoint['epoch']}")
-    print(f"Validation Loss: {checkpoint['valid_loss']:.4f}")
+    print(f"Experimento do checkpoint: {checkpoint.get('experiment', 'não informado')}")
+    print(f"Época do melhor modelo: {checkpoint.get('epoch', 'não informada')}")
+
+    valid_loss = checkpoint.get("valid_loss")
+    valid_accuracy = checkpoint.get("valid_accuracy")
+
+    if valid_loss is not None:
+        print(f"Validation Loss: {valid_loss:.4f}")
+
+    if valid_accuracy is not None:
+        print(f"Validation Accuracy: {valid_accuracy:.4f}")
 
     return model, checkpoint
 
@@ -166,12 +205,14 @@ def calculate_metrics(real, predicted):
 # RELATÓRIO POR CLASSE
 # =========================================================
 
-def generate_classification_report(real, predicted):
+def generate_classification_report(real, predicted, suffix):
+
+    label_ids = list(range(len(CLASS_NAMES)))
 
     report = classification_report(
         real,
         predicted,
-        labels=list(range(len(CLASS_NAMES))),
+        labels=label_ids,
         target_names=CLASS_NAMES,
         output_dict=True,
         zero_division=0
@@ -179,14 +220,9 @@ def generate_classification_report(real, predicted):
 
     dataframe = pd.DataFrame(report).transpose()
 
-    RESULTS_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
     output_path = (
         RESULTS_DIR /
-        f"relatorio_classificacao_{FOLD}.csv"
+        f"relatorio_classificacao_{suffix}.csv"
     )
 
     dataframe.to_csv(
@@ -201,7 +237,7 @@ def generate_classification_report(real, predicted):
         classification_report(
             real,
             predicted,
-            labels=list(range(len(CLASS_NAMES))),
+            labels=label_ids,
             target_names=CLASS_NAMES,
             zero_division=0
         )
@@ -214,7 +250,7 @@ def generate_classification_report(real, predicted):
 # MATRIZ DE CONFUSÃO
 # =========================================================
 
-def generate_confusion_matrix(real, predicted):
+def generate_confusion_matrix(real, predicted, suffix):
 
     matrix = confusion_matrix(
         real,
@@ -228,20 +264,21 @@ def generate_confusion_matrix(real, predicted):
         columns=CLASS_NAMES
     )
 
-    RESULTS_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    dataframe.index.name = "Classe real"
 
     csv_path = (
         RESULTS_DIR /
-        f"matriz_confusao_{FOLD}.csv"
+        f"matriz_confusao_{suffix}.csv"
     )
 
     dataframe.to_csv(
         csv_path,
         encoding="utf-8-sig"
     )
+
+    print("\nMATRIZ DE CONFUSÃO (linhas = real, colunas = predito)")
+    print("-" * 60)
+    print(dataframe)
 
     plt.figure(figsize=(10, 8))
 
@@ -250,7 +287,7 @@ def generate_confusion_matrix(real, predicted):
         interpolation="nearest"
     )
 
-    plt.title("Matriz de Confusão - ZooScan")
+    plt.title(f"Matriz de Confusão - ZooScan ({suffix})")
     plt.colorbar()
 
     positions = np.arange(len(CLASS_NAMES))
@@ -270,6 +307,8 @@ def generate_confusion_matrix(real, predicted):
     plt.xlabel("Classe Predita")
     plt.ylabel("Classe Real")
 
+    threshold = matrix.max() / 2 if matrix.size else 0
+
     for row in range(matrix.shape[0]):
 
         for column in range(matrix.shape[1]):
@@ -279,14 +318,15 @@ def generate_confusion_matrix(real, predicted):
                 row,
                 str(matrix[row, column]),
                 ha="center",
-                va="center"
+                va="center",
+                color="white" if matrix[row, column] > threshold else "black"
             )
 
     plt.tight_layout()
 
     image_path = (
         RESULTS_DIR /
-        f"matriz_confusao_{FOLD}.png"
+        f"matriz_confusao_{suffix}.png"
     )
 
     plt.savefig(
@@ -297,7 +337,7 @@ def generate_confusion_matrix(real, predicted):
 
     plt.close()
 
-    print(f"Matriz salva em: {csv_path}")
+    print(f"\nMatriz salva em: {csv_path}")
     print(f"Gráfico salvo em: {image_path}")
 
 
@@ -305,19 +345,15 @@ def generate_confusion_matrix(real, predicted):
 # SALVAR MÉTRICAS GERAIS
 # =========================================================
 
-def save_metrics(metrics, checkpoint):
-
-    RESULTS_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+def save_metrics(metrics, checkpoint, fold, experiment, suffix):
 
     results = {
-        "fold": FOLD,
-        "epoch": checkpoint["epoch"],
-        "valid_loss": checkpoint["valid_loss"],
-        "valid_accuracy": checkpoint["valid_accuracy"],
-        "valid_f1_macro": checkpoint["valid_f1_macro"],
+        "experiment": experiment,
+        "fold": fold,
+        "epoch": checkpoint.get("epoch"),
+        "valid_loss": checkpoint.get("valid_loss"),
+        "valid_accuracy": checkpoint.get("valid_accuracy"),
+        "valid_f1_macro": checkpoint.get("valid_f1_macro"),
         **metrics
     }
 
@@ -325,7 +361,7 @@ def save_metrics(metrics, checkpoint):
 
     output_path = (
         RESULTS_DIR /
-        f"metricas_gerais_{FOLD}.csv"
+        f"metricas_gerais_{suffix}.csv"
     )
 
     dataframe.to_csv(
@@ -338,19 +374,74 @@ def save_metrics(metrics, checkpoint):
 
 
 # =========================================================
+# SALVAR PREDIÇÕES
+# =========================================================
+
+def save_predictions(real, predicted, probabilities, suffix):
+
+    prediction_data = {
+        "classe_real": [
+            CLASS_NAMES[index] for index in real
+        ],
+        "classe_predita": [
+            CLASS_NAMES[index] for index in predicted
+        ],
+        "correto": real == predicted,
+        "confianca": probabilities.max(axis=1)
+    }
+
+    for index, class_name in enumerate(CLASS_NAMES):
+
+        prediction_data[
+            f"probabilidade_{class_name}"
+        ] = probabilities[:, index]
+
+    predictions_path = (
+        RESULTS_DIR /
+        f"predicoes_{suffix}.csv"
+    )
+
+    pd.DataFrame(prediction_data).to_csv(
+        predictions_path,
+        index=False,
+        encoding="utf-8-sig"
+    )
+
+    print(f"Predições salvas em: {predictions_path}")
+
+
+# =========================================================
 # FUNÇÃO PRINCIPAL
 # =========================================================
 
 def main():
 
+    args = parse_args()
+
+    fold = args.fold
+    experiment = args.experiment
+
+    if args.checkpoint:
+        checkpoint_path = Path(args.checkpoint)
+    else:
+        checkpoint_path = (
+            CHECKPOINT_DIR /
+            f"resnet18_{fold}_{experiment}_best.pth"
+        )
+
+    suffix = f"{fold}_{experiment}"
+
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
     print("=" * 60)
-    print("AVALIAÇÃO DO ZOOSCAN")
+    print("AVALIAÇÃO DO ZOOSCAN (CONJUNTO DE TESTE)")
     print("=" * 60)
 
     device = get_device()
 
     print(f"\nDispositivo: {device}")
-    print(f"Fold: {FOLD}")
+    print(f"Fold: {fold}")
+    print(f"Experimento: {experiment}")
 
     # -----------------------------------------------------
     # CARREGAR DATASET
@@ -359,7 +450,7 @@ def main():
     print("\nCarregando conjunto de teste...")
 
     _, _, test_loader = build_dataloaders(
-        fold=FOLD,
+        fold=fold,
         batch_size=BATCH_SIZE,
         image_size=IMAGE_SIZE,
         num_workers=NUM_WORKERS
@@ -373,7 +464,10 @@ def main():
     # CARREGAR MODELO
     # -----------------------------------------------------
 
-    model, checkpoint = load_trained_model(device)
+    model, checkpoint = load_trained_model(
+        checkpoint_path,
+        device
+    )
 
     # -----------------------------------------------------
     # PREDIÇÕES
@@ -409,58 +503,39 @@ def main():
 
     generate_classification_report(
         real,
-        predicted
+        predicted,
+        suffix
     )
 
     generate_confusion_matrix(
         real,
-        predicted
+        predicted,
+        suffix
     )
 
     save_metrics(
         metrics,
-        checkpoint
+        checkpoint,
+        fold,
+        experiment,
+        suffix
     )
 
-    # -----------------------------------------------------
-    # SALVAR PREDIÇÕES E PROBABILIDADES
-    # -----------------------------------------------------
-
-    prediction_data = {
-        "classe_real": [
-            CLASS_NAMES[index] for index in real
-        ],
-        "classe_predita": [
-            CLASS_NAMES[index] for index in predicted
-        ]
-    }
-
-    for index, class_name in enumerate(CLASS_NAMES):
-
-        prediction_data[
-            f"probabilidade_{class_name}"
-        ] = probabilities[:, index]
-
-    predictions_df = pd.DataFrame(
-        prediction_data
+    save_predictions(
+        real,
+        predicted,
+        probabilities,
+        suffix
     )
-
-    predictions_path = (
-        RESULTS_DIR /
-        f"predicoes_{FOLD}.csv"
-    )
-
-    predictions_df.to_csv(
-        predictions_path,
-        index=False,
-        encoding="utf-8-sig"
-    )
-
-    print(f"\nPredições salvas em: {predictions_path}")
 
     print("\n" + "=" * 60)
     print("AVALIAÇÃO CONCLUÍDA")
     print("=" * 60)
+
+    print(
+        "\nAviso: resultados experimentais. "
+        "Não representam validação clínica."
+    )
 
 
 # =========================================================

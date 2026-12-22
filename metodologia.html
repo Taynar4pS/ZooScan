@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metodologia e tecnologias | ZooScan</title>
+  <meta name="description" content="Como o ZooScan funciona: visão computacional, validação de imagens, arquitetura, tecnologias, segurança e limitações.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E4B44'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23F0C020' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/zooscan.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <div class="faixa-experimental" role="note">
+    <div class="recipiente">
+      <strong>Uso experimental</strong>
+      <p>Projeto do 1º Hackathon Tech Girls. Os resultados não são diagnóstico e não substituem avaliação profissional nem exame laboratorial.</p>
+    </div>
+  </div>
+
+  <header class="topo">
+    <div class="recipiente">
+      <a class="marca" href="index.html" aria-label="ZooScan, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#0e4b44"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="#f0c020" stroke-width="3"/></svg>
+        ZooScan
+      </a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="analise.html">Analisar imagem</a></li>
+          <li><a href="dataset.html">Dataset</a></li>
+          <li><a href="metodologia.html" aria-current="page">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="heroi">
+      <div class="recipiente">
+        <h1>Metodologia e tecnologias</h1>
+        <p class="lead">O ZooScan é dividido em duas partes que se comunicam por uma interface combinada: a plataforma web e o serviço de análise por inteligência artificial.</p>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="visao">
+      <div class="recipiente grade">
+        <h2 id="visao">Visão computacional</h2>
+        <div>
+          <p>Visão computacional é a área da inteligência artificial que ensina computadores a reconhecer padrões em imagens. No ZooScan, um modelo de classificação de imagens recebe a foto de uma lesão e devolve uma pontuação para cada classe que ele conhece.</p>
+          <p>A arquitetura do modelo, o treinamento e as métricas de desempenho são responsabilidade da frente de inteligência artificial. Esta plataforma só mostra métricas que forem entregues por ela, com origem e data, e nunca números escritos à mão.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="imagens">
+      <div class="recipiente grade">
+        <h2 id="imagens">Processamento das imagens</h2>
+        <div>
+          <p>Antes de qualquer análise, a plataforma valida a imagem enviada:</p>
+          <ul>
+            <li>aceita apenas JPG, PNG e WEBP, até 5 MB;</li>
+            <li>confere o tipo real pelo conteúdo do arquivo, e não pelo nome ou pela extensão;</li>
+            <li>recusa imagens corrompidas, pequenas demais ou com dimensões exageradas;</li>
+            <li>guarda a imagem com nome aleatório, fora da pasta pública do site;</li>
+            <li>apaga a imagem depois de até 24 horas.</li>
+          </ul>
+          <p>Qualquer pré-processamento feito para o modelo, como redimensionar ou normalizar a imagem, acontece no serviço de análise.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="dados">
+      <div class="recipiente grade">
+        <h2 id="dados">Organização do dataset</h2>
+        <div>
+          <p>As imagens são organizadas por classe, com seleção de amostras, identificação de duplicatas, manifesto de arquivos e revisão manual. Coleções auxiliares não entram nas classes automaticamente.</p>
+          <p>A quantidade real de imagens por classe, e a diferença entre imagens disponíveis e imagens usadas no treino, estão na página <a href="dataset.html">Dataset</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="arquitetura">
+      <div class="recipiente grade">
+        <h2 id="arquitetura">Arquitetura da aplicação</h2>
+        <div>
+          <ol>
+            <li>O <strong>navegador</strong> envia a imagem somente para o PHP da plataforma.</li>
+            <li>O <strong>PHP</strong> valida e guarda a imagem, e chama o serviço de análise por HTTPS, com uma chave secreta que nunca chega ao navegador.</li>
+            <li>O <strong>serviço de análise em Python</strong> devolve uma resposta em JSON, seguindo um contrato documentado no repositório (<code>docs/CONTRATO_API_ANALISE.md</code>).</li>
+            <li>O <strong>MySQL</strong> registra, para cada análise, o identificador, a data, o estado e o resultado, sem nome, IP ou metadados da imagem.</li>
+          </ol>
+          <p>Se o serviço de análise não estiver no ar, a plataforma mostra o estado “indisponível”. Ela não gera nenhum resultado por conta própria.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="tecnologias">
+      <div class="recipiente grade">
+        <h2 id="tecnologias">Tecnologias</h2>
+        <dl class="definicoes">
+          <div><dt>Interface</dt><dd>HTML, CSS e JavaScript simples, sem bibliotecas externas.</dd></div>
+          <div><dt>Servidor da plataforma</dt><dd>PHP, em hospedagem compartilhada da HostGator, com conexão HTTPS.</dd></div>
+          <div><dt>Banco de dados</dt><dd>MySQL, acessado com consultas preparadas (prepared statements).</dd></div>
+          <div><dt>Análise por IA</dt><dd>Python, em um serviço separado da plataforma.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="seguranca">
+      <div class="recipiente grade">
+        <h2 id="seguranca">Segurança e privacidade</h2>
+        <div>
+          <ul>
+            <li>As imagens enviadas nunca são executadas e ficam fora da pasta pública.</li>
+            <li>Credenciais ficam em um arquivo de configuração fora do repositório público.</li>
+            <li>O serviço de análise exige uma chave, e a conexão com ele usa HTTPS.</li>
+            <li>O site não pede nome, CPF nem outro dado pessoal, e este experimento usa apenas dados fictícios.</li>
+            <li>Há um limite diário de análises para proteger o servidor.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="limitacoes">
+      <div class="recipiente grade">
+        <h2 id="limitacoes">Limitações</h2>
+        <div>
+          <ul>
+            <li>É um experimento. O modelo não foi validado clinicamente e não é uma ferramenta de diagnóstico.</li>
+            <li>O conjunto de imagens é pequeno e pode ser desbalanceado entre as classes, o que limita o que o modelo aprende.</li>
+            <li>A pontuação do modelo não é probabilidade de doença.</li>
+            <li>Fotos reais variam em luz, ângulo, tom de pele e qualidade, e o modelo pode não funcionar bem fora das condições do conjunto de treino.</li>
+            <li>Lesões de doenças diferentes podem ser muito parecidas. Só um profissional de saúde, com exames, pode confirmar uma doença.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <p>ZooScan, projeto do 1º Hackathon Tech Girls. Tema: saúde pública.</p>
+      <p>Este site usa dados fictícios. Imagens enviadas ficam guardadas por até 24 horas e depois são apagadas.</p>
+    </div>
+  </footer>
+</body>
+</html>

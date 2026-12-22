@@ -1,0 +1,7 @@
+﻿Classe real,Chickenpox,Cowpox,Healthy,HFMD,Measles,Monkeypox
+Chickenpox,5,0,1,0,0,3
+Cowpox,0,2,3,1,0,1
+Healthy,0,0,8,1,0,0
+HFMD,0,0,0,14,1,1
+Measles,0,0,0,2,4,0
+Monkeypox,1,2,3,1,1,19

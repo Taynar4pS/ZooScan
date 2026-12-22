@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZooScan: visão computacional para lesões de pele de zoonoses</title>
+  <meta name="description" content="Projeto experimental do 1º Hackathon Tech Girls: análise de imagens de lesões de pele de doenças infecciosas e zoonoses com visão computacional. Não é uma ferramenta de diagnóstico.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E4B44'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23F0C020' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/zooscan.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <div class="faixa-experimental" role="note">
+    <div class="recipiente">
+      <strong>Uso experimental</strong>
+      <p>Projeto do 1º Hackathon Tech Girls. Os resultados não são diagnóstico e não substituem avaliação profissional nem exame laboratorial.</p>
+    </div>
+  </div>
+
+  <header class="topo">
+    <div class="recipiente">
+      <a class="marca" href="index.html" aria-label="ZooScan, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="#0e4b44"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="#f0c020" stroke-width="3"/></svg>
+        ZooScan
+      </a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="analise.html">Analisar imagem</a></li>
+          <li><a href="dataset.html">Dataset</a></li>
+          <li><a href="metodologia.html">Metodologia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="heroi">
+      <div class="recipiente grade">
+        <div>
+          <h1>Visão computacional para estudar lesões de pele de zoonoses e doenças infecciosas</h1>
+          <p class="lead">O ZooScan recebe a foto de uma lesão, confere se o arquivo é uma imagem válida e a envia a um modelo de análise. A ideia é explorar como a inteligência artificial pode apoiar a investigação inicial e a vigilância em saúde pública.</p>
+          <p>Ele não faz diagnóstico. Quando o modelo não está disponível, a plataforma diz isso e não mostra nenhum resultado.</p>
+          <div class="acoes">
+            <a class="btn" href="analise.html">Enviar uma imagem</a>
+            <a class="btn btn-sec" href="metodologia.html">Ver como funciona</a>
+          </div>
+        </div>
+        <a class="moldura" href="analise.html" aria-label="Abrir a página de análise de imagem">
+          <span class="moldura-area"><span class="vazio">Quadro de análise vazio</span></span>
+          <span class="moldura-legenda">A imagem enviada aparece aqui, dentro da fita métrica.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="problema">
+      <div class="recipiente grade">
+        <h2 id="problema">O problema</h2>
+        <div>
+          <p>Várias doenças infecciosas e zoonoses causam lesões na pele, e lesões de doenças diferentes podem se parecer. A investigação inicial e a vigilância dependem de reconhecer esses padrões a tempo, o que é difícil onde há poucos especialistas por perto.</p>
+          <p>O ZooScan testa se a visão computacional consegue ajudar nesse reconhecimento visual. É um experimento: o objetivo é aprender o que funciona e deixar claros os limites.</p>
+          <h3>Doenças exploradas até agora</h3>
+          <dl class="definicoes">
+            <div><dt>Mpox (monkeypox)</dt><dd>Doença viral que provoca lesões na pele.</dd></div>
+            <div><dt>Esporotricose</dt><dd>Micose que pode ser transmitida por gatos infectados e provoca lesões na pele.</dd></div>
+            <div><dt>Leishmaniose cutânea</dt><dd>Doença parasitária transmitida por flebotomíneos, com úlceras na pele.</dd></div>
+          </dl>
+          <p class="pequeno">As classes do conjunto de imagens podem mudar. A lista atual, com a quantidade real de imagens, está na página <a href="dataset.html">Dataset</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="como">
+      <div class="recipiente grade">
+        <h2 id="como">Como funciona</h2>
+        <ol class="etapas">
+          <li><div><h3>Envio</h3><p>Você escolhe uma imagem JPG, PNG ou WEBP de até 5 MB.</p></div></li>
+          <li><div><h3>Validação</h3><p>A plataforma confere o tipo real do arquivo, o tamanho e as dimensões, e guarda a imagem com um nome aleatório em um local protegido.</p></div></li>
+          <li><div><h3>Análise</h3><p>A imagem segue por conexão segura para um serviço de análise em Python, quando ele está disponível.</p></div></li>
+          <li><div><h3>Resultado</h3><p>A plataforma mostra o que o modelo devolveu, sempre com o aviso de uso experimental. Se o serviço estiver fora do ar, ela informa isso e não gera resultado.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="limites">
+      <div class="recipiente grade">
+        <h2 id="limites">Limites que você precisa conhecer</h2>
+        <div>
+          <ul>
+            <li>O ZooScan não é uma ferramenta de diagnóstico médico ou veterinário e não foi validado clinicamente.</li>
+            <li>Uma pontuação do modelo não é a chance de uma pessoa ter a doença.</li>
+            <li>O conjunto de imagens é pequeno e pode ser desbalanceado entre as classes. Os números reais estão na página Dataset.</li>
+            <li>Uma lesão suspeita deve ser avaliada por um profissional de saúde, com exame laboratorial quando indicado.</li>
+            <li>Para esta demonstração, use apenas imagens fictícias ou de uso autorizado, sem identificar pessoas.</li>
+          </ul>
+          <a class="btn" href="analise.html">Experimentar com uma imagem</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="recipiente">
+      <p>ZooScan, projeto do 1º Hackathon Tech Girls. Tema: saúde pública.</p>
+      <p>Este site usa dados fictícios. Imagens enviadas ficam guardadas por até 24 horas e depois são apagadas.</p>
+    </div>
+  </footer>
+</body>
+</html>
