@@ -16,7 +16,7 @@ return [
     'analysis_api_url' => 'http://127.0.0.1:8000',,
 
     // Chave secreta combinada com a frente de IA (cabecalho X-API-Key). Use 32 caracteres ou mais.
-    'analysis_api_key' => 'ZooScan_Teste_2026_Chave_32Caracteres!',,
+    'analysis_api_key' => '',,
 
     // Onde as imagens ficam guardadas. Vazio = pasta "zooscan_storage" ao lado de public_html.
     'storage_path' => __DIR__ . '/../../data/uploads',
